@@ -1,7 +1,7 @@
 {
-  "versionName": "2.0.4",
-  "versionCode": 204,
+  "versionName": "2.0.5",
+  "versionCode": 205,
   "url": "https://raw.githubusercontent.com/tranthanhduy27042002-glitch/lich.thuy.trieu/main/ota/index.html",
-  "sha256": "f105e953bee623f9095f75a4e0e3b120960d17638efedbc0edc48a781d17f533",
-  "notes": "Bản v7.0.4 (v2.0.4): Thay nút chọn nhanh thành Cảng Hiệp Phước (-76p so với Sài Gòn, +6cm) kèm thuật toán bù bất đối xứng Đỉnh Nước Lớn / Đáy Nước Ròng."
+  "sha256": "99808936beca3b011fb374a6be5b810e802a071fb0e4e9e657bb01a7389c9628",
+  "notes": "Bản v7.0.5 (v2.0.5): Khắc phục lỗi gắn nhãn Đỉnh Nước Lớn / Đáy Nước Ròng sai giờ trong bảng Chi tiết từng giờ, hiển thị chính xác từng phút (Đỉnh/Đáy HH:MM) đồng bộ hoàn toàn với mực nước và biểu đồ."
 }
