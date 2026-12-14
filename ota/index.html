@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#071321">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Thủy Triều Sông Sài Gòn</title>
+<style>:root{--bg:#071321;--bg-2:#0d1d31;--card:#11253d;--card-2:#162e4b;--border:rgba(148,197,255,0.14);--text:#eef6ff;--muted:#8ea9c9;--cyan:#38bdf8;--cyan-soft:rgba(56,189,248,0.14);--cyan-border:rgba(56,189,248,0.36);--amber:#f59e0b;--amber-soft:rgba(245,158,11,0.14);--amber-border:rgba(245,158,11,0.36);--green:#22c55e;--red:#ef4444;--nav-h:66px;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}body.light{--bg:#eef4fb;--bg-2:#e2ecf7;--card:#ffffff;--card-2:#f5f9ff;--border:rgba(15,45,85,0.11);--text:#0b1b2e;--muted:#526b88;--cyan:#0284c7;--cyan-soft:rgba(2,132,199,0.11);--cyan-border:rgba(2,132,199,0.32);--amber:#d97706;--amber-soft:rgba(217,119,6,0.11);--amber-border:rgba(217,119,6,0.32)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}.topbar{position:sticky;top:0;z-index:40;padding:calc(10px + var(--safe-top)) 14px 10px;background:rgba(7,19,33,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}body.light .topbar{background:rgba(238,244,251,0.94)}.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand-icon{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#0284c7,#38bdf8);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:0 4px 12px rgba(56,189,248,0.28)}.brand-title{font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand-sub{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;margin-top:2px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;flex-shrink:0}.dot.warn{background:var(--amber)}.dot.err{background:var(--red)}.btn-sync{border:1px solid var(--cyan-border);background:var(--cyan-soft);color:var(--cyan);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer;flex-shrink:0}.btn-sync:active{transform:scale(0.96)}.spin{display:inline-block;animation:spin 0.9s linear infinite}@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.container{max-width:560px;margin:0 auto;padding:12px 12px calc(var(--nav-h) + var(--safe-bottom) + 22px)}.tab-pane{display:none}.tab-pane.active{display:block;animation:tabFade 0.14s ease-out}@keyframes tabFade{from{opacity:0.4;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;margin-bottom:12px;contain:layout style}.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.section-title{font-size:13px;font-weight:700;letter-spacing:0.2px;color:var(--text)}.section-sub{font-size:11px;color:var(--muted)}.date-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}.day-nav-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--cyan-border);background:var(--cyan-soft);color:var(--cyan);font-size:22px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;transition:transform 0.14s,opacity 0.18s}.day-nav-btn:active{transform:scale(0.92)}.day-nav-btn.is-edge{opacity:0.36;border-color:var(--border);background:var(--bg-2);color:var(--muted)}.date-center{flex:1;min-width:0;text-align:center;background:transparent;border:none;color:inherit;padding:2px 4px;cursor:pointer}.date-main{font-size:15px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.date-rel-wrap{display:flex;align-items:center;justify-content:center;margin-bottom:4px}.date-lunar{font-size:11.5px;color:var(--muted);margin-top:3px;text-align:center}.rel-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;background:var(--cyan-soft);color:var(--cyan);border:1px solid var(--cyan-border)}.rel-badge.other{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-border)}.date-meta-row{position:relative;display:flex;align-items:center;justify-content:center;min-height:30px;margin-top:8px}.clock-pill{font-variant-numeric:tabular-nums;font-size:13px;font-weight:800;color:var(--cyan);background:var(--cyan-soft);border:1px solid var(--cyan-border);padding:4px 10px;border-radius:10px;line-height:1.3}.btn-today-pill{position:absolute;right:0;top:50%;transform:translateY(-50%) scale(0.9);opacity:0;pointer-events:none;border:1px solid var(--amber-border);background:var(--amber-soft);color:var(--amber);border-radius:10px;padding:4px 8px;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;transition:opacity 0.16s ease,transform 0.16s ease}.btn-today-pill.show{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1)}.btn-today-pill:active{transform:translateY(-50%) scale(0.94)}.level-cap{font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:600}.station-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:11px;background:var(--bg-2);padding:4px;border-radius:13px;border:1px solid var(--border)}.station-btn{border:none;background:transparent;color:var(--muted);border-radius:10px;padding:9px 4px;font-size:12px;font-weight:700;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:background-color 0.15s ease,color 0.15s ease,transform 0.12s ease}.station-btn:active{transform:scale(0.96)}.station-btn.active{background:var(--cyan);color:#041322;box-shadow:0 3px 10px rgba(56,189,248,0.26)}.custom-note{margin-top:8px;font-size:11.5px;color:var(--amber);background:var(--amber-soft);border:1px solid var(--amber-border);border-radius:10px;padding:6px 10px;display:none}.custom-note.show{display:block}.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}.now-box,.next-box{background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:11px 11px 10px;display:flex;flex-direction:column;justify-content:space-between;min-height:110px;min-width:0;text-align:left}.now-box.high,.next-box.high{border-color:var(--cyan-border)}.now-box.low,.next-box.low{border-color:var(--amber-border)}.hero-val-row{display:flex;align-items:baseline;gap:4px;margin:4px 0;min-width:0;flex-wrap:nowrap}.level-big{font-size:32px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-0.8px;white-space:nowrap}.level-unit{font-size:15px;font-weight:700;color:var(--muted)}.next-big{font-size:26px;font-weight:800;line-height:1.08;font-variant-numeric:tabular-nums;letter-spacing:-0.5px;white-space:nowrap}.next-box.high .next-big{color:var(--cyan)}.next-box.low .next-big{color:var(--amber)}.next-time-pill{margin-left:auto;font-variant-numeric:tabular-nums;font-size:12px;font-weight:800;padding:3px 7px;border-radius:8px;white-space:nowrap;flex-shrink:0;background:rgba(148,163,184,0.14);color:var(--text)}.next-box.high .next-time-pill{background:var(--cyan-soft);color:var(--cyan);border:1px solid var(--cyan-border)}.next-box.low .next-time-pill{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-border)}.level-cap,.next-lbl{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}.next-box.high .next-lbl{color:var(--cyan)}.next-box.low .next-lbl{color:var(--amber)}.state-badge,.next-cd-badge{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;max-width:100%;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}.state-badge.high,.next-cd-badge.high{background:var(--cyan-soft);color:var(--cyan);border:1px solid var(--cyan-border)}.state-badge.low,.next-cd-badge.low{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-border)}.state-badge.slack,.next-cd-badge.slack{background:rgba(148,163,184,0.16);color:var(--text);border:1px solid var(--border)}.alert-high{margin-top:10px;background:var(--bg-2);border:1px solid var(--border);color:var(--muted);border-radius:11px;padding:7px 10px;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:32px;line-height:16px}.alert-high.warn{background:rgba(239,68,68,0.14);border-color:rgba(239,68,68,0.38);color:#fca5a5}body.light .alert-high.warn{color:#b91c1c}.chart-wrap{position:relative;width:100%;height:232px;touch-action:pan-y}#tideCanvas{width:100%;height:100%;display:block;touch-action:pan-y}.extremes-list{display:flex;flex-direction:column;gap:9px}.extreme-row{width:100%;height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;border-radius:14px;border:1px solid var(--border);overflow:hidden}.extreme-row.high{background:var(--cyan-soft);border-color:var(--cyan-border);color:var(--cyan)}.extreme-row.low{background:var(--amber-soft);border-color:var(--amber-border);color:var(--amber)}.extreme-row.is-past{opacity:0.66}.extreme-row.is-next{box-shadow:0 0 0 1.5px currentColor}.extreme-row.is-now{box-shadow:0 0 0 2px #22c55e}.extreme-row.is-empty{justify-content:center;border:1px dashed var(--border);background:rgba(148,163,184,0.04);opacity:0.48;pointer-events:none}.ex-empty-dash{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:2px}.ex-left{display:flex;align-items:center;gap:9px;min-width:0;flex:1}.ex-ico{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0}.extreme-row.high .ex-ico{background:rgba(56,189,248,0.22);color:var(--cyan)}.extreme-row.low .ex-ico{background:rgba(245,158,11,0.22);color:var(--amber)}.ex-info{min-width:0;flex:1}.ex-label{font-size:13.5px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ex-status{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ex-right{display:flex;align-items:center;gap:8px;flex-shrink:0}.ex-time{font-variant-numeric:tabular-nums;font-size:13px;font-weight:800;padding:5px 9px;border-radius:9px;white-space:nowrap}.extreme-row.high .ex-time{background:rgba(56,189,248,0.20);border:1px solid rgba(56,189,248,0.42);color:var(--cyan)}.extreme-row.low .ex-time{background:rgba(245,158,11,0.20);border:1px solid rgba(245,158,11,0.42);color:var(--amber)}.ex-height{font-variant-numeric:tabular-nums;font-size:16px;font-weight:800;min-width:54px;text-align:right;white-space:nowrap}@media (max-width:360px){.station-btn{font-size:11px;padding:8px 3px}.level-big{font-size:28px}.next-big{font-size:22px}.next-time-pill{font-size:11px;padding:2px 6px}.extreme-row{padding:0 10px;gap:6px}.ex-ico{width:28px;height:28px;font-size:11px}.ex-label{font-size:12.5px}.ex-time{font-size:12px;padding:4px 7px}.ex-height{font-size:14.5px;min-width:48px}}.hourly-list{display:flex;flex-direction:column;gap:6px}.hour-row{display:grid;grid-template-columns:48px 54px 1fr 94px;align-items:center;gap:8px;padding:7px 9px;border-radius:11px;background:var(--card-2);border:1px solid transparent;font-size:12.5px;font-variant-numeric:tabular-nums}.hour-row.now{border-color:var(--cyan-border);background:var(--cyan-soft)}.bar-bg{height:8px;border-radius:99px;background:rgba(148,163,184,0.16);overflow:hidden}.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#0284c7,#38bdf8)}.bar-fill.low{background:linear-gradient(90deg,#d97706,#fbbf24)}.st-tag{text-align:right;font-size:11.5px;font-weight:700;white-space:nowrap}.st-high{color:var(--cyan)}.st-low{color:var(--amber)}.st-slack{color:var(--muted)}.hourly-day-nav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px;padding:4px;border-radius:12px;background:var(--bg-2);border:1px solid var(--border)}.mini-day-btn{border:1px solid var(--cyan-border);background:var(--cyan-soft);color:var(--cyan);border-radius:9px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;transition:transform 0.12s ease,opacity 0.15s ease}.mini-day-btn:active{transform:scale(0.95)}.mini-day-btn.is-edge{opacity:0.36;border-color:var(--border);background:transparent;color:var(--muted)}.hourly-day-label{flex:1;min-width:0;border:none;background:transparent;color:var(--text);font-size:12.5px;font-weight:800;text-align:center;padding:4px 6px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.page-pills{display:flex;gap:8px;margin-bottom:10px}.pill{flex:1;text-align:center;padding:8px 6px;border-radius:11px;border:1px solid var(--border);background:var(--card-2);color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer}.pill.active{background:var(--cyan-soft);border-color:var(--cyan-border);color:var(--cyan)}.day-item{width:100%;text-align:left;background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:11px 12px;margin-bottom:8px;color:var(--text);cursor:pointer}.day-item.selected{border-color:var(--cyan-border);background:var(--cyan-soft)}.day-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13.5px}.day-meta{font-size:11.5px;color:var(--muted);margin-top:3px}.day-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.mini-tag{font-size:11px;font-weight:700;padding:3px 7px;border-radius:7px;font-variant-numeric:tabular-nums}.mini-tag.high{background:var(--cyan-soft);color:var(--cyan)}.mini-tag.low{background:var(--amber-soft);color:var(--amber)}.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.preset-btn.span-2{grid-column:1 / -1}.preset-btn{padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--card-2);color:var(--text);text-align:left;cursor:pointer}.preset-btn.active{border-color:var(--cyan-border);background:var(--cyan-soft)}.preset-name{font-size:13px;font-weight:700}.preset-desc{font-size:11px;color:var(--muted);margin-top:2px}.slider-row{margin-top:12px}.slider-head{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px}input[type="range"]{width:100%;accent-color:var(--cyan)}.step-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}.step-btn{padding:7px 4px;border-radius:9px;border:1px solid var(--border);background:var(--bg-2);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}.cmp-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}.cmp-table th,.cmp-table td{padding:7px 6px;border-bottom:1px solid var(--border);text-align:left}.cmp-table th{color:var(--muted);font-weight:700}.seg-row{display:flex;flex-wrap:wrap;gap:6px}.seg-btn{flex:1;min-width:68px;padding:9px 6px;border-radius:10px;border:1px solid var(--border);background:var(--card-2);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}.seg-btn.active{background:var(--cyan-soft);border-color:var(--cyan-border);color:var(--cyan)}.log-box{background:var(--bg-2);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:11.5px;color:var(--muted);max-height:170px;overflow-y:auto;line-height:1.5}.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;height:calc(var(--nav-h) + var(--safe-bottom));padding-bottom:var(--safe-bottom);background:rgba(7,19,33,0.96);backdrop-filter:blur(14px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr)}body.light .bottom-nav{background:rgba(255,255,255,0.96)}.nav-btn{border:none;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;cursor:pointer}.nav-btn .ico{font-size:18px;line-height:1}.nav-btn.active{color:var(--cyan)}.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--safe-bottom) + 14px);transform:translateX(-50%) translateY(18px);background:#0f2944;color:#eef6ff;border:1px solid var(--cyan-border);padding:9px 15px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:all 0.25s;z-index:60;max-width:90%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,0.35)}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.btn-pin-outline{width:100%;margin-top:10px;border:1px solid var(--cyan-border);border-radius:14px;padding:12px 14px;background:var(--cyan-soft);color:var(--cyan);font-size:13.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}.btn-pin-outline:active{transform:scale(0.98)}.btn-sec-outline{width:100%;margin-top:8px;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--card-2);color:var(--text);font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}.pin-status{margin-top:8px;font-size:11.5px;line-height:1.5;color:var(--muted)}.ver-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.ver-box{background:var(--bg-2);border:1px solid var(--border);border-radius:12px;padding:9px 10px}.ver-lbl{font-size:11px;color:var(--muted)}.ver-val{font-size:13.5px;font-weight:800;color:var(--text);margin-top:2px;font-variant-numeric:tabular-nums}.ver-val.hi{color:var(--cyan)}.ota-status-box{margin-top:9px;padding:9px 11px;border-radius:11px;background:var(--bg-2);border:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.5}.ota-status-box.ok{background:var(--cyan-soft);border-color:var(--cyan-border);color:var(--cyan)}.ota-status-box.err{background:var(--amber-soft);border-color:var(--amber-border);color:var(--amber)}.btn-ota-apply{width:100%;margin-top:8px;border:none;border-radius:13px;padding:12px 14px;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#041322;font-size:13.5px;font-weight:800;cursor:pointer;display:none;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 14px rgba(56,189,248,0.28)}.btn-ota-apply.show{display:flex}.btn-ota-apply:active{transform:scale(0.98)}.ota-repo-row{margin-top:9px;display:flex;gap:6px;align-items:center}.ota-repo-input{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--bg-2);color:var(--text);font-size:11.5px;font-family:monospace}</style>
+</head>
+<body>
+<header class="topbar">
+<div class="brand">
+<div class="brand-icon" style="padding:0;overflow:hidden;background:transparent;"><img src="icon-192.png" alt="Logo" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+<div>
+<div class="brand-title">Thủy Triều Sông Sài Gòn</div>
+<div class="brand-sub"><span id="statusDot" class="dot"></span><span id="statusText">Nguồn: thegioimoicau.com</span></div>
+</div>
+</div>
+<button id="btnSyncTop" class="btn-sync" type="button">
+<span id="syncIconTop">↻</span><span>Cập nhật</span>
+</button>
+</header>
+<main class="container">
+<section id="tab-today" class="tab-pane active">
+<div class="card">
+<div class="date-nav">
+<button id="btnPrevDay" class="day-nav-btn" type="button" aria-label="Ngày trước">‹</button>
+<button id="btnDatePick" class="date-center" type="button" title="Mở lịch nhiều ngày">
+<div class="date-rel-wrap"><span id="dateRelBadge" class="rel-badge">Hôm nay</span></div>
+<div id="dateMain" class="date-main">--/--/----</div>
+<div id="dateLunar" class="date-lunar">Âm lịch: --/--/----</div>
+</button>
+<button id="btnNextDay" class="day-nav-btn" type="button" aria-label="Ngày tiếp theo">›</button>
+</div>
+<div class="date-meta-row">
+<div id="liveClock" class="clock-pill">--:--:--</div>
+<button id="btnGoToday" class="btn-today-pill" type="button">↺ Hôm nay</button>
+</div>
+<div class="station-switch" role="group" aria-label="Chọn khu vực sông">
+<button id="quickDN" class="station-btn" type="button">Bến Đồng Nai</button>
+<button id="quickSG" class="station-btn active" type="button">Sông Sài Gòn</button>
+<button id="quickNB" class="station-btn" type="button">Sông Soài Rạp</button>
+</div>
+<div id="customOffsetNote" class="custom-note"></div>
+<div class="hero-grid">
+<div id="nowBox" class="now-box high">
+<div id="levelCaption" class="level-cap">Mực nước hiện tại</div>
+<div class="hero-val-row"><span id="nowLevel" class="level-big">--</span><span class="level-unit">m</span></div>
+<div id="nowState" class="state-badge high">▲ Nước Lớn</div>
+</div>
+<div id="nextBox" class="next-box high">
+<div id="nextLabel" class="next-lbl">Mốc kế tiếp</div>
+<div class="hero-val-row"><span id="nextHeight" class="next-big">--</span><span class="level-unit">m</span><span id="nextTimePill" class="next-time-pill">--:--</span></div>
+<div id="nextCountdown" class="next-cd-badge high">Đang tính...</div>
+</div>
+</div>
+<div id="highAlert" class="alert-high">Mực nước trong ngày đang tải...</div>
+</div>
+<div class="card">
+<div class="section-head">
+<div class="section-title">Biểu đồ mực nước 24 giờ</div>
+<div id="chartDayTag" class="section-sub">Hôm nay</div>
+</div>
+<div class="chart-wrap">
+<canvas id="tideCanvas"></canvas>
+</div>
+</div>
+<div class="card">
+<div class="section-head">
+<div class="section-title">Đỉnh Nước Lớn &amp; Đáy Nước Ròng</div>
+<div id="extremesCount" class="section-sub">-- mốc</div>
+</div>
+<div id="extremesList" class="extremes-list"></div>
+</div>
+<div class="card">
+<div class="section-head">
+<div class="section-title">Chi tiết từng giờ (00:00 – 23:00)</div>
+<div class="section-sub">Theo thegioimoicau.com</div>
+</div>
+<div class="hourly-day-nav">
+<button id="btnHourlyPrev" class="mini-day-btn" type="button" aria-label="Ngày trước">‹ Trước</button>
+<button id="btnHourlyDate" class="hourly-day-label" type="button">--/--/----</button>
+<button id="btnHourlyNext" class="mini-day-btn" type="button" aria-label="Ngày tiếp theo">Sau ›</button>
+</div>
+<div id="hourlyList" class="hourly-list"></div>
+</div>
+</section>
+<section id="tab-days" class="tab-pane">
+<div class="card">
+<div class="section-head">
+<div class="section-title">Lịch thủy triều nhiều ngày</div>
+<div id="daysTotal" class="section-sub">-- ngày</div>
+</div>
+<div class="page-pills">
+<button class="pill active" data-page="all" type="button">Tất cả</button>
+<button class="pill" data-page="1" type="button">Trang 1</button>
+<button class="pill" data-page="2" type="button">Trang 2</button>
+<button class="pill" data-page="3" type="button">Trang 3</button>
+</div>
+<div id="daysList"></div>
+</div>
+</section>
+<section id="tab-cal" class="tab-pane">
+<div class="card">
+<div class="section-head">
+<div class="section-title">Chọn khu vực đo nhanh</div>
+<div class="section-sub">Đồng bộ với Tab Hôm nay</div>
+</div>
+<div class="preset-grid">
+<button class="preset-btn" data-preset="dn" type="button">
+<div class="preset-name">Bến Đồng Nai</div>
+<div class="preset-desc">Trễ +35p so với Sài Gòn (+23p gốc), 0 cm</div>
+</button>
+<button class="preset-btn active" data-preset="sg" type="button">
+<div class="preset-name">Sông Sài Gòn</div>
+<div class="preset-desc">Chuẩn thực tế (-12p gốc TGMC), 0 cm</div>
+</button>
+<button class="preset-btn" data-preset="nb" type="button">
+<div class="preset-name">Sông Soài Rạp</div>
+<div class="preset-desc">Sớm -66p so với Sài Gòn (-78p gốc), +5 cm</div>
+</button>
+<button class="preset-btn" data-preset="tdm" type="button">
+<div class="preset-name">Thủ Dầu Một</div>
+<div class="preset-desc">Trễ +90p so với Sài Gòn (+78p gốc), +8 cm</div>
+</button>
+<button class="preset-btn span-2" data-preset="cg" type="button">
+<div class="preset-name">Cần Giờ</div>
+<div class="preset-desc">Sớm -135p so với Sài Gòn (-147p gốc), -10 cm</div>
+</button>
+</div>
+<div class="slider-row">
+<div class="slider-head">
+<span>Điều chỉnh mực nước</span>
+<span id="cmVal" style="color:var(--cyan)">0 cm</span>
+</div>
+<input id="cmSlider" type="range" min="-100" max="100" step="1" value="0">
+<div class="step-row">
+<button class="step-btn" data-cm="-5" type="button">-5 cm</button>
+<button class="step-btn" data-cm="-1" type="button">-1 cm</button>
+<button class="step-btn" data-cm="0" type="button">0</button>
+<button class="step-btn" data-cm="1" type="button">+1 cm</button>
+<button class="step-btn" data-cm="5" type="button">+5 cm</button>
+</div>
+</div>
+<div class="slider-row">
+<div class="slider-head">
+<span>Điều chỉnh thời gian</span>
+<span id="minVal" style="color:var(--amber)">0 phút</span>
+</div>
+<input id="minSlider" type="range" min="-180" max="180" step="1" value="0">
+<div class="step-row">
+<button class="step-btn" data-min="-10" type="button">-10p</button>
+<button class="step-btn" data-min="-1" type="button">-1p</button>
+<button class="step-btn" data-min="0" type="button">0</button>
+<button class="step-btn" data-min="1" type="button">+1p</button>
+<button class="step-btn" data-min="10" type="button">+10p</button>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="section-head">
+<div class="section-title">Đối chiếu Gốc vs Sau điều chỉnh</div>
+<div class="section-sub">Ngày đang xem</div>
+</div>
+<table class="cmp-table">
+<thead>
+<tr><th>Giờ</th><th>Gốc (TGMC)</th><th>Sau điều chỉnh</th><th>Chênh</th></tr>
+</thead>
+<tbody id="cmpBody"></tbody>
+</table>
+</div>
+</section>
+<section id="tab-settings" class="tab-pane">
+<div class="card">
+<div class="section-head">
+<div class="section-title">Biểu tượng màn hình chính</div>
+<div class="section-sub">Android 8 – 17 / MagicOS</div>
+</div>
+<div style="font-size:12px; color:var(--muted); line-height:1.5;">
+Nếu chưa thấy biểu tượng ứng dụng ngoài màn hình chính, bấm nút bên dưới để ghim trực tiếp.
+</div>
+<button id="btnPinSettings" class="btn-pin-outline" type="button">
+<span>📌</span><span>Ghim ra màn hình chính</span>
+</button>
+<button id="btnOpenPerm" class="btn-sec-outline" type="button">
+<span>⚙️</span><span>Mở Cài đặt quyền lối tắt (MagicOS)</span>
+</button>
+<div id="pinStatusText" class="pin-status"></div>
+</div>
+<div class="card">
+<div class="section-title" style="margin-bottom:10px">Giao diện hiển thị</div>
+<div class="seg-row" id="themeRow">
+<button class="seg-btn active" data-theme="dark" type="button">🌙 Dark Ocean</button>
+<button class="seg-btn" data-theme="light" type="button">☀️ Sáng</button>
+</div>
+</div>
+<div class="card">
+<div class="section-head">
+<div class="section-title">Trạng thái kết nối &amp; Bảo mật</div>
+<div id="bridgeMode" class="section-sub">Đang kiểm tra...</div>
+</div>
+<div style="font-size:12px; color:var(--muted); line-height:1.55;">
+• Nguồn duy nhất: <strong>https://thegioimoicau.com/dia-danh/sai-gon/</strong><br>
+• Tự động cập nhật dữ liệu mới nhất mỗi khi mở hoặc quay lại ứng dụng.<br>
+• Kết nối mã hóa HTTPS, không thu thập dữ liệu cá nhân, lưu cache ngoại tuyến trên thiết bị.
+</div>
+</div>
+<div class="card">
+<div class="section-head">
+<div class="section-title">Phiên bản &amp; Cập nhật OTA</div>
+<div id="otaBadge" class="section-sub">v2.0.1</div>
+</div>
+<div class="ver-grid">
+<div class="ver-box">
+<div class="ver-lbl">Phiên bản hiện tại</div>
+<div id="curVerText" class="ver-val hi">v2.0.1 (201)</div>
+</div>
+<div class="ver-box">
+<div class="ver-lbl">Phiên bản mới nhất</div>
+<div id="latestVerText" class="ver-val">Chưa kiểm tra</div>
+</div>
+</div>
+<button id="btnCheckUpdate" class="btn-pin-outline" type="button">
+<span id="checkVerIcon">🔍</span><span>Kiểm tra phiên bản</span>
+</button>
+<button id="btnApplyOta" class="btn-ota-apply" type="button">
+<span>⬇️</span><span id="btnApplyOtaText">Cập nhật ngay (OTA)</span>
+</button>
+<div id="otaStatusBox" class="ota-status-box">
+Bấm "Kiểm tra phiên bản" để kiểm tra bản cập nhật mới qua OTA (không cần cài lại APK).
+</div>
+<div class="ota-repo-row">
+<input id="otaRepoInput" class="ota-repo-input" type="text" placeholder="owner/repo trên GitHub" aria-label="Kho GitHub OTA">
+<button id="btnSaveRepo" class="step-btn" style="padding:8px 10px;white-space:nowrap" type="button">Lưu kho</button>
+</div>
+</div>
+<div class="card">
+<div class="section-head">
+<div class="section-title">Người phát triển</div>
+<div class="section-sub">v2.0.1 (v7.0.1)</div>
+</div>
+<div style="font-size:13.5px; color:var(--cyan); font-weight:800; line-height:1.55;">
+by ThanhDuy2k2
+</div>
+</div>
+<div class="card">
+<div class="section-head">
+<div class="section-title">Nhật ký đồng bộ</div>
+<button id="btnClearLog" class="step-btn" style="padding:4px 9px" type="button">Xóa</button>
+</div>
+<div id="logBox" class="log-box"></div>
+</div>
+</section>
+</main>
+<nav class="bottom-nav">
+<button class="nav-btn active" data-tab="today" type="button"><span class="ico">🌊</span><span>Hôm nay</span></button>
+<button class="nav-btn" data-tab="days" type="button"><span class="ico">📅</span><span>Lịch ngày</span></button>
+<button class="nav-btn" data-tab="cal" type="button"><span class="ico">🎚️</span><span>Điều chỉnh</span></button>
+<button class="nav-btn" data-tab="settings" type="button"><span class="ico">⚙️</span><span>Cài đặt</span></button>
+</nav>
+<div id="toast" class="toast"></div>
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_DATA = "sg_tide_tgmc_v6_data";
+  const STORAGE_CFG  = "sg_tide_tgmc_v6_cfg";
+  const APP_VER_NAME = "2.0.1";
+  const APP_VER_CODE = 201;
+  const DEFAULT_REPO = "tranthanhduy27042002-glitch/Apk.thuy.trieuv2";
+
+  const PRESETS = {
+    dn:  { name: "Bến Đồng Nai",  min: 23,   cm: 0 },
+    sg:  { name: "Sông Sài Gòn",  min: -12,  cm: 0 },
+    nb:  { name: "Sông Soài Rạp", min: -78,  cm: 5 },
+    tdm: { name: "Thủ Dầu Một",   min: 78,   cm: 8 },
+    cg:  { name: "Cần Giờ",       min: -147, cm: -10 }
+  };
+
+  // Verified baseline data from thegioimoicau.com/dia-danh/sai-gon/trang-1 & trang-2 (Dec 13-28, 2026)
+  const SEED_DAYS = [
+    { date:"13/12/2026", lunar:"05/11/2026", page:1, h:[3.3,3.2,3.3,3.7,3.8,3.7,3.6,3.3,2.9,2.5,2.0,1.5,1.2,1.0,1.3,1.9,2.5,3.1,3.5,3.8,3.9,3.9,3.7,3.5] },
+    { date:"14/12/2026", lunar:"06/11/2026", page:1, h:[3.3,3.1,3.1,3.4,3.6,3.7,3.6,3.4,3.2,2.8,2.3,1.8,1.4,1.1,1.1,1.5,2.2,2.8,3.2,3.6,3.8,3.9,3.8,3.6] },
+    { date:"15/12/2026", lunar:"07/11/2026", page:1, h:[3.4,3.2,3.0,3.1,3.3,3.5,3.5,3.4,3.3,3.1,2.6,2.2,1.8,1.4,1.2,1.4,1.8,2.5,3.0,3.4,3.7,3.9,3.8,3.7] },
+    { date:"16/12/2026", lunar:"08/11/2026", page:1, h:[3.5,3.3,3.0,2.9,3.0,3.2,3.3,3.4,3.3,3.2,3.0,2.6,2.2,1.9,1.6,1.4,1.7,2.2,2.7,3.1,3.5,3.7,3.8,3.7] },
+    { date:"17/12/2026", lunar:"09/11/2026", page:1, h:[3.6,3.4,3.1,2.8,2.7,2.8,3.0,3.1,3.2,3.3,3.2,3.0,2.7,2.4,2.1,1.8,1.7,2.0,2.4,2.9,3.3,3.6,3.8,3.8] },
+    { date:"18/12/2026", lunar:"10/11/2026", page:1, h:[3.7,3.5,3.3,3.0,2.6,2.5,2.5,2.7,2.9,3.1,3.2,3.3,3.1,2.9,2.6,2.3,2.1,2.0,2.2,2.6,3.0,3.4,3.7,3.8] },
+    { date:"19/12/2026", lunar:"11/11/2026", page:1, h:[3.8,3.6,3.4,3.1,2.7,2.4,2.2,2.2,2.4,2.8,3.1,3.3,3.4,3.3,3.2,2.9,2.6,2.4,2.3,2.5,2.8,3.2,3.6,3.8] },
+    { date:"20/12/2026", lunar:"12/11/2026", page:1, h:[3.8,3.8,3.6,3.3,2.9,2.4,2.0,1.8,1.9,2.2,2.7,3.1,3.4,3.6,3.6,3.4,3.2,2.9,2.6,2.5,2.7,3.0,3.4,3.7] },
+    { date:"21/12/2026", lunar:"13/11/2026", page:2, h:[3.9,3.9,3.8,3.5,3.1,2.6,2.1,1.7,1.5,1.6,2.1,2.7,3.2,3.5,3.8,3.8,3.7,3.4,3.1,2.9,2.7,2.8,3.2,3.6] },
+    { date:"22/12/2026", lunar:"14/11/2026", page:2, h:[3.9,4.0,3.9,3.7,3.4,2.9,2.3,1.8,1.3,1.1,1.4,2.0,2.7,3.3,3.7,3.9,4.0,3.8,3.5,3.3,3.1,2.9,3.0,3.4] },
+    { date:"23/12/2026", lunar:"15/11/2026", page:2, h:[3.8,4.0,4.0,3.9,3.6,3.2,2.6,2.0,1.5,1.0,0.9,1.3,2.1,2.8,3.4,3.8,4.0,4.1,3.9,3.7,3.5,3.2,3.0,3.1] },
+    { date:"24/12/2026", lunar:"16/11/2026", page:2, h:[3.6,4.0,4.1,4.0,3.8,3.5,3.0,2.4,1.8,1.2,0.8,0.7,1.3,2.2,2.9,3.5,3.9,4.1,4.1,4.0,3.8,3.5,3.2,3.0] },
+    { date:"25/12/2026", lunar:"17/11/2026", page:2, h:[3.2,3.7,4.1,4.1,3.9,3.7,3.3,2.8,2.2,1.6,1.0,0.6,0.7,1.4,2.3,3.0,3.5,3.9,4.2,4.2,4.0,3.8,3.5,3.1] },
+    { date:"26/12/2026", lunar:"18/11/2026", page:2, h:[3.0,3.3,3.8,4.1,4.0,3.9,3.6,3.2,2.6,2.0,1.4,0.8,0.5,0.8,1.6,2.5,3.1,3.6,4.0,4.2,4.1,4.0,3.7,3.4] },
+    { date:"27/12/2026", lunar:"19/11/2026", page:2, h:[3.0,2.9,3.3,3.8,4.0,4.0,3.8,3.6,3.1,2.5,1.9,1.3,0.8,0.6,1.0,1.9,2.7,3.3,3.7,4.1,4.2,4.0,3.8,3.5] },
+    { date:"28/12/2026", lunar:"20/11/2026", page:2, h:[3.2,2.8,2.9,3.3,3.7,3.9,3.9,3.8,3.5,3.0,2.4,1.8,1.2,0.8,0.8,1.3,2.2,2.9,3.5,3.8,4.1,4.1,3.9,3.6] }
+  ];
+
+  const state = {
+    days: [],
+    selectedDate: null,
+    pageFilter: "all",
+    activeTab: "today",
+    dirty: { today: true, days: true, cal: true, settings: true },
+    cfg: { offsetCm: 0, offsetMin: -12, theme: "dark", otaRepo: DEFAULT_REPO, v701Migrated: true },
+    syncing: false,
+    lastSync: null,
+    lastAutoTriggerAt: 0,
+    logs: [],
+    hoverHour: null
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+
+  function fmtNum(v) { return (Math.round(v * 100) / 100).toFixed(2).replace(".", ","); }
+
+  function fmtM(v) { return (Math.round(v * 100) / 100).toFixed(2).replace(".", ",") + "m"; }
+
+  function todayStr() {
+    const d = new Date();
+    return pad2(d.getDate()) + "/" + pad2(d.getMonth() + 1) + "/" + d.getFullYear();
+  }
+
+  function parseDateDMY(s) {
+    const p = s.split("/");
+    return new Date(parseInt(p[2], 10), parseInt(p[1], 10) - 1, parseInt(p[0], 10));
+  }
+
+  function dayOfWeekVN(s) {
+    const names = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+    return names[parseDateDMY(s).getDay()];
+  }
+
+  function addLog(msg) {
+    const now = new Date();
+    const ts = pad2(now.getHours()) + ":" + pad2(now.getMinutes()) + ":" + pad2(now.getSeconds());
+    state.logs.unshift("[" + ts + "] " + msg);
+    if (state.logs.length > 20) state.logs.length = 20;
+    renderLogs();
+  }
+
+  function showToast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { el.classList.remove("show"); }, 2600);
+  }
+
+  function loadStorage() {
+    try {
+      const rawCfg = localStorage.getItem(STORAGE_CFG);
+      if (rawCfg) {
+        const parsed = JSON.parse(rawCfg);
+        state.cfg = Object.assign(state.cfg, parsed);
+        if (!state.cfg.v701Migrated) {
+          const om = state.cfg.offsetMin;
+          const oc = state.cfg.offsetCm;
+          if ((om === 0 || om === -10) && oc === 0) state.cfg.offsetMin = -12;
+          else if (om === 35 && oc === 0) state.cfg.offsetMin = 23;
+          else if (om === -66 && oc === 5) state.cfg.offsetMin = -78;
+          else if (om === 90 && oc === 8) state.cfg.offsetMin = 78;
+          else if (om === -135 && oc === -10) state.cfg.offsetMin = -147;
+          state.cfg.v701Migrated = true;
+          saveCfg();
+        }
+      }
+    } catch (e) {}
+    try {
+      const rawData = localStorage.getItem(STORAGE_DATA);
+      if (rawData) {
+        const parsed = JSON.parse(rawData);
+        if (parsed && Array.isArray(parsed.days) && parsed.days.length > 0) {
+          state.days = parsed.days;
+          state.lastSync = parsed.lastSync || null;
+        }
+      }
+    } catch (e) {}
+    const seedMap = {};
+    SEED_DAYS.forEach(function (d) { seedMap[d.date] = d; });
+    state.days.forEach(function (d) { seedMap[d.date] = d; });
+    state.days = Object.keys(seedMap)
+      .map(function (k) { return seedMap[k]; })
+      .sort(function (a, b) { return parseDateDMY(a.date) - parseDateDMY(b.date); });
+    const tStr = todayStr();
+    const found = state.days.find(function (d) { return d.date === tStr; });
+    state.selectedDate = found ? found.date : state.days[0].date;
+  }
+
+  function saveCfg() {
+    try { localStorage.setItem(STORAGE_CFG, JSON.stringify(state.cfg)); } catch (e) {}
+  }
+
+  function saveData() {
+    try {
+      localStorage.setItem(STORAGE_DATA, JSON.stringify({
+        days: state.days,
+        lastSync: state.lastSync
+      }));
+    } catch (e) {}
+  }
+
+  // Tidal-Smooth Cubic Hermite interpolation (smooth rounded peaks/troughs, calibrated to real Saigon tide)
+  function buildTimelineSeries() {
+    const sorted = state.days.slice().sort(function (a, b) {
+      return parseDateDMY(a.date) - parseDateDMY(b.date);
+    });
+    const map = {};
+    const xs = [];
+    const ys = [];
+    sorted.forEach(function (d) {
+      const baseMs = parseDateDMY(d.date).getTime();
+      map[d.date] = baseMs;
+      for (let hr = 0; hr < 24; hr++) {
+        xs.push(baseMs / 3600000 + hr);
+        ys.push(d.h[hr]);
+      }
+    });
+    const n = xs.length;
+    if (n < 2) {
+      return { xs: xs, ys: ys, m: new Array(n).fill(0), map: map };
+    }
+    const ysS = ys.slice();
+    for (let i = 2; i < n - 2; i++) {
+      if (Math.abs(ys[i] - ys[i - 1]) < 1e-6 && Math.abs(ys[i] - ys[i + 1]) < 1e-6) {
+        if (ys[i - 2] < ys[i] && ys[i + 2] < ys[i]) {
+          ysS[i] = ys[i] + 0.05;
+        } else if (ys[i - 2] > ys[i] && ys[i + 2] > ys[i]) {
+          ysS[i] = ys[i] - 0.05;
+        }
+      }
+    }
+    const mArr = new Array(n);
+    mArr[0] = (ysS[1] - ysS[0]) / (xs[1] - xs[0]);
+    mArr[n - 1] = (ysS[n - 1] - ysS[n - 2]) / (xs[n - 1] - xs[n - 2]);
+    for (let i = 1; i < n - 1; i++) {
+      mArr[i] = (ysS[i + 1] - ysS[i - 1]) / (xs[i + 1] - xs[i - 1]);
+    }
+    for (let i = 0; i < n - 1; i++) {
+      const d = (ysS[i + 1] - ysS[i]) / (xs[i + 1] - xs[i]);
+      if (Math.abs(d) > 1e-6) {
+        const a = mArr[i] / d;
+        const b = mArr[i + 1] / d;
+        if (a > 0 && b > 0) {
+          const s = a * a + b * b;
+          if (s > 9) {
+            const tau = 3 / Math.sqrt(s);
+            mArr[i] = tau * a * d;
+            mArr[i + 1] = tau * b * d;
+          }
+        } else if (a > 3) {
+          mArr[i] = 3 * d;
+        } else if (b > 3) {
+          mArr[i + 1] = 3 * d;
+        }
+      }
+    }
+    return { xs: xs, ys: ysS, m: mArr, map: map };
+  }
+
+  let _timeline = null;
+  function getTimeline() {
+    if (!_timeline) _timeline = buildTimelineSeries();
+    return _timeline;
+  }
+
+  function evalRawHourAbs(absHour) {
+    const tl = getTimeline();
+    const xs = tl.xs, ys = tl.ys, m = tl.m;
+    const n = xs.length;
+    if (absHour <= xs[0]) return ys[0];
+    if (absHour >= xs[n - 1]) return ys[n - 1];
+    let lo = 0, hi = n - 1;
+    while (lo + 1 < hi) {
+      const mid = (lo + hi) >> 1;
+      if (xs[mid] <= absHour) lo = mid; else hi = mid;
+    }
+    const h = xs[hi] - xs[lo];
+    const t = (absHour - xs[lo]) / h;
+    const t2 = t * t, t3 = t2 * t;
+    const h00 = 2 * t3 - 3 * t2 + 1;
+    const h10 = t3 - 2 * t2 + t;
+    const h01 = -2 * t3 + 3 * t2;
+    const h11 = t3 - t2;
+    return h00 * ys[lo] + h10 * h * m[lo] + h01 * ys[hi] + h11 * h * m[hi];
+  }
+
+  // Apply user calibration: offsetMin shifts tide earlier/later, offsetCm shifts water height
+  function evalAdjusted(dateStr, hourFloat) {
+    const tl = getTimeline();
+    const baseMs = tl.map[dateStr];
+    if (baseMs === undefined) return 0;
+    const shiftedAbs = baseMs / 3600000 + hourFloat - (state.cfg.offsetMin / 60);
+    const val = evalRawHourAbs(shiftedAbs) + (state.cfg.offsetCm / 100);
+    return Math.max(0, val);
+  }
+
+  function evalSlope(dateStr, hourFloat) {
+    const a = evalAdjusted(dateStr, hourFloat - 0.05);
+    const b = evalAdjusted(dateStr, hourFloat + 0.05);
+    return (b - a) / 0.10;
+  }
+
+  function getTrendInfo(slope) {
+    if (slope > 0.012)  return { key: "high",  text: "Nước Lớn",  arrow: "▲" };
+    if (slope < -0.012) return { key: "low",   text: "Nước Ròng", arrow: "▼" };
+    return { key: "slack", text: "Đứng nước", arrow: "●" };
+  }
+
+  let _extremesCache = {};
+  let _extremesCacheSize = 0;
+
+  function clearExtremesCache() {
+    _extremesCache = {};
+    _extremesCacheSize = 0;
+  }
+
+  // 1-minute precision extreme finder with flat-plateau center & memoization
+  function findDayExtremes(dateStr) {
+    const cacheKey = dateStr + "|" + state.cfg.offsetMin + "|" + state.cfg.offsetCm + "|" + (state.lastSync || "seed");
+    if (_extremesCache[cacheKey]) return _extremesCache[cacheKey];
+
+    const step = 1 / 60; // 1-minute resolution for exact sync with current water level
+    const pts = [];
+    for (let m = -15; m <= 1455; m++) {
+      const h = m * step;
+      pts.push({ h: h, v: evalAdjusted(dateStr, h) });
+    }
+    const EPS = 1e-7;
+    const raw = [];
+    let i = 1;
+    while (i < pts.length - 1) {
+      let j = i;
+      while (j + 1 < pts.length - 1 && Math.abs(pts[j + 1].v - pts[i].v) <= EPS) {
+        j++;
+      }
+      const prev = pts[i - 1].v;
+      const cur = pts[i].v;
+      const next = pts[j + 1].v;
+      const midIdx = (i + j) >> 1;
+      const midH = pts[midIdx].h;
+      if (midH >= 0 && midH < 24) {
+        if (cur > prev + EPS && cur > next + EPS) {
+          raw.push({ type: "high", h: midH, v: evalAdjusted(dateStr, midH) });
+        } else if (cur < prev - EPS && cur < next - EPS) {
+          raw.push({ type: "low", h: midH, v: evalAdjusted(dateStr, midH) });
+        }
+      }
+      i = j + 1;
+    }
+
+    const clean = [];
+    for (let k = 0; k < raw.length; k++) {
+      const cur = raw[k];
+      if (!clean.length) {
+        clean.push(cur);
+      } else {
+        const last = clean[clean.length - 1];
+        if (cur.type === last.type && Math.abs(cur.h - last.h) < 3.0) {
+          if ((cur.type === "high" && cur.v > last.v) || (cur.type === "low" && cur.v < last.v)) {
+            clean[clean.length - 1] = cur;
+          }
+        } else if (Math.abs(cur.h - last.h) >= 2.0) {
+          clean.push(cur);
+        }
+      }
+    }
+
+    if (_extremesCacheSize > 60) clearExtremesCache();
+    _extremesCache[cacheKey] = clean;
+    _extremesCacheSize++;
+    return clean;
+  }
+
+  function fmtHourMin(hFloat) {
+    let mins = Math.round(hFloat * 60);
+    if (mins < 0) mins = 0;
+    if (mins >= 1440) mins = 1439;
+    return pad2(Math.floor(mins / 60)) + ":" + pad2(mins % 60);
+  }
+
+  // Parse thegioimoicau.com HTML
+  function parseTGMC(html, pageNum) {
+    const text = html
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/g, " ")
+      .replace(/\s+/g, " ");
+
+    const results = [];
+    const dayRegex = /Dương lịch\s*(\d{1,2}\/\d{1,2}\/\d{4})\s*Âm lịch\s*(\d{1,2}\/\d{1,2}\/\d{4})([\s\S]*?)(?=Dương lịch\s*\d{1,2}\/\d{1,2}\/\d{4}|Trang\s*\d|$)/gi;
+    let m;
+    while ((m = dayRegex.exec(text)) !== null) {
+      const dStr = m[1].split("/").map(function (x, idx) { return idx < 2 ? pad2(parseInt(x, 10)) : x; }).join("/");
+      const lStr = m[2].split("/").map(function (x, idx) { return idx < 2 ? pad2(parseInt(x, 10)) : x; }).join("/");
+      const chunk = m[3];
+      const hours = new Array(24).fill(null);
+      const hRegex = /(\d{1,2})h\s*(\d+[.,]\d+)\s*m/gi;
+      let hm;
+      let count = 0;
+      while ((hm = hRegex.exec(chunk)) !== null) {
+        const hr = parseInt(hm[1], 10);
+        const val = parseFloat(hm[2].replace(",", "."));
+        if (hr >= 0 && hr < 24 && !isNaN(val) && hours[hr] === null) {
+          hours[hr] = val;
+          count++;
+        }
+      }
+      if (count >= 22) {
+        for (let i = 0; i < 24; i++) {
+          if (hours[i] === null) hours[i] = i > 0 ? hours[i - 1] : 2.5;
+        }
+        results.push({ date: dStr, lunar: lStr, page: pageNum, h: hours });
+      }
+    }
+    return results;
+  }
+
+  function fetchWithTimeout(url, ms) {
+    return new Promise(function (resolve, reject) {
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = setTimeout(function () {
+        if (ctrl) ctrl.abort();
+        reject(new Error("Timeout"));
+      }, ms);
+      fetch(url, ctrl ? { signal: ctrl.signal } : {})
+        .then(function (res) {
+          clearTimeout(timer);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.text();
+        })
+        .then(resolve)
+        .catch(function (err) {
+          clearTimeout(timer);
+          reject(err);
+        });
+    });
+  }
+
+  const _pendingAndroidFetches = {};
+  window.__onAndroidFetchResult = function (reqId, html) {
+    const cb = _pendingAndroidFetches[reqId];
+    if (cb) {
+      delete _pendingAndroidFetches[reqId];
+      cb(html);
+    }
+  };
+
+  function fetchTGMCPage(pageNum) {
+    const path = "/dia-danh/sai-gon/trang-" + pageNum;
+    const target = "https://thegioimoicau.com" + path;
+
+    // 1a. Prefer truly async native Android HTTPS bridge (parallel & zero UI freeze)
+    if (window.AndroidTideBridge && typeof window.AndroidTideBridge.fetchTheGioiMoiCauAsync === "function") {
+      return new Promise(function (resolve, reject) {
+        const reqId = "r_" + Date.now() + "_" + pageNum + "_" + Math.floor(Math.random() * 10000);
+        const timer = setTimeout(function () {
+          delete _pendingAndroidFetches[reqId];
+          reject(new Error("Hết thời gian kết nối"));
+        }, 12000);
+        _pendingAndroidFetches[reqId] = function (html) {
+          clearTimeout(timer);
+          if (html && html.indexOf("Dương lịch") !== -1) {
+            resolve({ html: html, via: "Android HTTPS trực tiếp" });
+          } else {
+            reject(new Error("Nội dung trống từ bridge"));
+          }
+        };
+        try {
+          window.AndroidTideBridge.fetchTheGioiMoiCauAsync(path, reqId);
+        } catch (err) {
+          clearTimeout(timer);
+          delete _pendingAndroidFetches[reqId];
+          reject(err);
+        }
+      });
+    }
+
+    // 1b. Legacy sync bridge fallback
+    if (window.AndroidTideBridge && typeof window.AndroidTideBridge.fetchTheGioiMoiCau === "function") {
+      return new Promise(function (resolve, reject) {
+        setTimeout(function () {
+          try {
+            const html = window.AndroidTideBridge.fetchTheGioiMoiCau(path);
+            if (html && html.indexOf("Dương lịch") !== -1) {
+              resolve({ html: html, via: "Android HTTPS trực tiếp" });
+            } else {
+              reject(new Error("Nội dung trống từ bridge"));
+            }
+          } catch (err) {
+            reject(err);
+          }
+        }, 0);
+      });
+    }
+
+    // 2. Browser fallback via CORS proxy chain
+    const proxies = [
+      "https://api.allorigins.win/raw?url=" + encodeURIComponent(target),
+      "https://corsproxy.io/?" + encodeURIComponent(target),
+      "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(target)
+    ];
+
+    return new Promise(function (resolve, reject) {
+      let idx = 0;
+      function next() {
+        if (idx >= proxies.length) {
+          reject(new Error("Không kết nối được thegioimoicau.com"));
+          return;
+        }
+        const url = proxies[idx++];
+        fetchWithTimeout(url, 8500)
+          .then(function (html) {
+            if (html && html.indexOf("Dương lịch") !== -1) {
+              resolve({ html: html, via: "Trình duyệt HTTPS" });
+            } else {
+              next();
+            }
+          })
+          .catch(next);
+      }
+      next();
+    });
+  }
+
+  function syncAll(isManual) {
+    if (state.syncing) return;
+    state.syncing = true;
+    $("syncIconTop").classList.add("spin");
+    $("statusDot").className = "dot warn";
+    $("statusText").textContent = "Đang đồng bộ thegioimoicau.com...";
+
+    Promise.all([1, 2, 3].map(function (p) {
+      return fetchTGMCPage(p)
+        .then(function (res) { return { page: p, days: parseTGMC(res.html, p), via: res.via }; })
+        .catch(function () { return { page: p, days: [], via: null }; });
+    })).then(function (batches) {
+      const merged = {};
+      state.days.forEach(function (d) { merged[d.date] = d; });
+      let got = 0;
+      let viaName = "";
+      batches.forEach(function (b) {
+        if (b.days.length) {
+          viaName = b.via || viaName;
+          b.days.forEach(function (d) {
+            merged[d.date] = d;
+            got++;
+          });
+        }
+      });
+
+      state.syncing = false;
+      $("syncIconTop").classList.remove("spin");
+
+      if (got > 0) {
+        const cutoffMs = parseDateDMY(todayStr()).getTime() - 30 * 86400000;
+        state.days = Object.keys(merged).map(function (k) { return merged[k]; })
+          .filter(function (d) { return parseDateDMY(d.date).getTime() >= cutoffMs; })
+          .sort(function (a, b) { return parseDateDMY(a.date) - parseDateDMY(b.date); });
+        _timeline = null;
+        clearExtremesCache();
+        state.lastSync = new Date().toISOString();
+        saveData();
+
+        const tStr = todayStr();
+        if (!state.days.some(function (d) { return d.date === state.selectedDate; })) {
+          const found = state.days.find(function (d) { return d.date === tStr; });
+          state.selectedDate = found ? found.date : state.days[0].date;
+        }
+
+        const now = new Date();
+        $("statusDot").className = "dot";
+        $("statusText").textContent = "Đã cập nhật " + pad2(now.getHours()) + ":" + pad2(now.getMinutes()) + " · TGMC";
+        addLog("Đồng bộ thành công " + got + " ngày (" + viaName + ").");
+        if (isManual) showToast("Đã cập nhật " + got + " ngày từ thegioimoicau.com");
+        renderAll();
+      } else {
+        $("statusDot").className = "dot warn";
+        $("statusText").textContent = "Dùng dữ liệu lưu sẵn · TGMC";
+        addLog("Không tải được mạng mới, giữ dữ liệu ngoại tuyến.");
+        if (isManual) showToast("Chưa tải được dữ liệu mới, đang dùng bản lưu sẵn");
+      }
+    });
+  }
+
+  function detectPreset() {
+    for (const k in PRESETS) {
+      if (PRESETS[k].min === state.cfg.offsetMin && PRESETS[k].cm === state.cfg.offsetCm) return k;
+    }
+    return "custom";
+  }
+
+  function applyPreset(key) {
+    if (!PRESETS[key]) return;
+    state.cfg.offsetMin = PRESETS[key].min;
+    state.cfg.offsetCm  = PRESETS[key].cm;
+    saveCfg();
+    renderAll();
+  }
+
+  function renderQuickSwitch() {
+    const p = detectPreset();
+    $("quickSG").classList.toggle("active", p === "sg");
+    $("quickNB").classList.toggle("active", p === "nb");
+    if ($("quickDN")) $("quickDN").classList.toggle("active", p === "dn");
+    const note = $("customOffsetNote");
+    if (p !== "sg" && p !== "nb" && p !== "dn") {
+      const lbl = PRESETS[p] ? PRESETS[p].name : "Tùy chỉnh";
+      const sMin = (state.cfg.offsetMin >= 0 ? "+" : "") + state.cfg.offsetMin + " phút";
+      const sCm  = (state.cfg.offsetCm  >= 0 ? "+" : "") + state.cfg.offsetCm  + " cm";
+      note.textContent = "Đang áp dụng: " + lbl + " (" + sMin + ", " + sCm + ")";
+      note.classList.add("show");
+    } else {
+      note.classList.remove("show");
+    }
+  }
+
+  function renderToday() {
+    const dayObj = state.days.find(function (d) { return d.date === state.selectedDate; }) || state.days[0];
+    if (!dayObj) return;
+    const isToday = dayObj.date === todayStr();
+
+    const curIdx = state.days.findIndex(function (d) { return d.date === dayObj.date; });
+    const diffDays = Math.round((parseDateDMY(dayObj.date).getTime() - parseDateDMY(todayStr()).getTime()) / 86400000);
+    let relText = "";
+    if (diffDays === 0) relText = "Hôm nay";
+    else if (diffDays === -1) relText = "Hôm qua";
+    else if (diffDays === 1) relText = "Ngày mai";
+    else if (diffDays > 1) relText = "+" + diffDays + " ngày";
+    else relText = diffDays + " ngày";
+
+    if ($("dateRelBadge")) {
+      $("dateRelBadge").textContent = relText;
+      $("dateRelBadge").className = "rel-badge" + (isToday ? "" : " other");
+    }
+    $("dateMain").textContent = dayOfWeekVN(dayObj.date) + ", " + dayObj.date;
+    $("dateLunar").textContent = "Âm lịch: " + dayObj.lunar;
+    $("chartDayTag").textContent = relText;
+    const atFirst = curIdx <= 0;
+    const atLast = curIdx < 0 || curIdx >= state.days.length - 1;
+    if ($("btnPrevDay")) $("btnPrevDay").classList.toggle("is-edge", atFirst);
+    if ($("btnNextDay")) $("btnNextDay").classList.toggle("is-edge", atLast);
+    if ($("btnHourlyPrev")) $("btnHourlyPrev").classList.toggle("is-edge", atFirst);
+    if ($("btnHourlyNext")) $("btnHourlyNext").classList.toggle("is-edge", atLast);
+    if ($("btnHourlyDate")) {
+      $("btnHourlyDate").textContent = relText + " · " + dayObj.date.slice(0, 5) + (isToday ? "" : " ↺");
+    }
+    if ($("btnGoToday")) $("btnGoToday").classList.toggle("show", !isToday);
+
+    const now = new Date();
+    const sameHourNow = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
+    const curHour = isToday ? sameHourNow : sameHourNow;
+    if ($("levelCaption")) {
+      $("levelCaption").textContent = isToday
+        ? "Mực nước hiện tại"
+        : ("Cùng giờ (" + pad2(now.getHours()) + ":" + pad2(now.getMinutes()) + ") · " + relText);
+    }
+    const curLevel = evalAdjusted(dayObj.date, curHour);
+    const slope = evalSlope(dayObj.date, curHour);
+    const trend = getTrendInfo(slope);
+
+    $("nowLevel").textContent = fmtNum(curLevel);
+    if ($("nowBox")) $("nowBox").className = "now-box " + trend.key;
+    const badge = $("nowState");
+    badge.className = "state-badge " + trend.key;
+    badge.textContent = trend.arrow + " " + trend.text;
+
+    const extremes = findDayExtremes(dayObj.date);
+    $("extremesCount").textContent = extremes.length + " mốc";
+
+    // Fixed-height daily tide status bar (prevents vertical layout jump when switching days)
+    let maxV = 0;
+    extremes.forEach(function (e) { if (e.v > maxV) maxV = e.v; });
+    const al = $("highAlert");
+    if (maxV >= 3.8) {
+      al.textContent = "⚠ Cảnh báo triều cao trong ngày (đỉnh " + fmtM(maxV) + ")";
+      al.className = "alert-high warn";
+    } else {
+      al.textContent = "✓ Mực nước trong ngày ổn định (đỉnh " + fmtM(maxV) + ")";
+      al.className = "alert-high";
+    }
+
+    // Synced Next extreme + real-time delta vs current water level
+    function fmtDelta(v) {
+      const d = v - curLevel;
+      if (Math.abs(d) < 0.015) return "ngang hiện tại";
+      return (d > 0 ? "+" : "-") + fmtM(Math.abs(d));
+    }
+
+    let nextEx = null;
+    if (isToday) {
+      for (let i = 0; i < extremes.length; i++) {
+        if (extremes[i].h > curHour - 0.05) { nextEx = extremes[i]; break; }
+      }
+      if (!nextEx) {
+        const idx = state.days.findIndex(function (d) { return d.date === dayObj.date; });
+        if (idx >= 0 && idx + 1 < state.days.length) {
+          const tomEx = findDayExtremes(state.days[idx + 1].date);
+          if (tomEx.length) {
+            nextEx = { type: tomEx[0].type, h: tomEx[0].h + 24, v: tomEx[0].v, tomorrow: true };
+          }
+        }
+      }
+    } else if (extremes.length) {
+      for (let i = 0; i < extremes.length; i++) {
+        if (extremes[i].h >= curHour) { nextEx = extremes[i]; break; }
+      }
+      if (!nextEx) nextEx = extremes[0];
+    }
+
+    if (nextEx) {
+      const nextKind = nextEx.type === "high" ? "high" : "low";
+      const displayH = nextEx.tomorrow ? nextEx.h - 24 : nextEx.h;
+      const diffM = nextEx.v - curLevel;
+      const deltaStr = Math.abs(diffM) < 0.015 ? "" : (" · " + (diffM > 0 ? "+" : "-") + fmtM(Math.abs(diffM)));
+      if ($("nextBox")) $("nextBox").className = "next-box " + nextKind;
+      $("nextHeight").textContent = fmtNum(nextEx.v);
+      $("nextTimePill").textContent = fmtHourMin(displayH);
+      $("nextCountdown").className = "next-cd-badge " + nextKind;
+
+      if (isToday && Math.abs(nextEx.h - curHour) <= 0.2) {
+        $("nextLabel").textContent = nextEx.type === "high" ? "Đang Đỉnh Nước Lớn" : "Đang Đáy Nước Ròng";
+        $("nextCountdown").textContent = "● Đang đạt mốc";
+      } else {
+        $("nextLabel").textContent = nextEx.type === "high" ? "Đỉnh Nước Lớn tới" : "Đáy Nước Ròng tới";
+        if (isToday) {
+          const diffMin = Math.max(1, Math.round((nextEx.h - curHour) * 60));
+          const hh = Math.floor(diffMin / 60);
+          const mm = diffMin % 60;
+          $("nextCountdown").textContent = "Còn " + (hh > 0 ? hh + "g " : "") + mm + "p" + deltaStr;
+        } else {
+          $("nextCountdown").textContent = "So cùng giờ: " + fmtDelta(nextEx.v);
+        }
+      }
+    } else {
+      if ($("nextBox")) $("nextBox").className = "next-box";
+      $("nextLabel").textContent = "Mốc kế tiếp";
+      $("nextHeight").textContent = "--";
+      $("nextTimePill").textContent = "--:--";
+      $("nextCountdown").className = "next-cd-badge slack";
+      $("nextCountdown").textContent = "--";
+    }
+
+    // Always render exactly 4 rows (pad empty slots when day has 3 extremes -> zero layout jump!)
+    let exHtml = "";
+    let foundNext = false;
+    const displayExtremes = extremes.slice(0, 4);
+    displayExtremes.forEach(function (e) {
+      const isHigh = e.type === "high";
+      const d = e.v - curLevel;
+      const dTxt = Math.abs(d) < 0.015
+        ? "ngang hiện tại"
+        : ((d > 0 ? "lên +" : "rút -") + fmtM(Math.abs(d)));
+      const dCmp = Math.abs(d) < 0.015
+        ? "ngang hiện tại"
+        : ((d > 0 ? "cao hơn +" : "thấp hơn -") + fmtM(Math.abs(d)));
+
+      let st = "So cùng giờ · " + dCmp;
+      let rowState = "";
+      if (isToday) {
+        const diffH = e.h - curHour;
+        if (Math.abs(diffH) <= 0.2) {
+          foundNext = true;
+          rowState = " is-now";
+          st = isHigh ? "Đang đạt đỉnh · trùng mực hiện tại" : "Đang đạt đáy · trùng mực hiện tại";
+        } else if (diffH < -0.2) {
+          rowState = " is-past";
+          st = "Đã qua · " + dCmp;
+        } else if (!foundNext) {
+          foundNext = true;
+          rowState = " is-next";
+          const dm = Math.max(1, Math.round(diffH * 60));
+          const hh = Math.floor(dm / 60), mm = dm % 60;
+          st = "Tiếp theo · còn " + (hh > 0 ? hh + "g " : "") + mm + "p · " + dTxt;
+        } else {
+          st = "Sắp tới · " + dTxt;
+        }
+      }
+      exHtml +=
+        '<div class="extreme-row ' + (isHigh ? "high" : "low") + rowState + '">' +
+          '<div class="ex-left">' +
+            '<div class="ex-ico">' + (isHigh ? "▲" : "▼") + '</div>' +
+            '<div class="ex-info">' +
+              '<div class="ex-label">' + (isHigh ? "Đỉnh Nước Lớn" : "Đáy Nước Ròng") + '</div>' +
+              '<div class="ex-status">' + st + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ex-right">' +
+            '<div class="ex-time">' + fmtHourMin(e.h) + '</div>' +
+            '<div class="ex-height">' + fmtM(e.v) + '</div>' +
+          '</div>' +
+        '</div>';
+    });
+    for (let padIdx = displayExtremes.length; padIdx < 4; padIdx++) {
+      exHtml += '<div class="extreme-row is-empty" aria-hidden="true"><span class="ex-empty-dash">—</span></div>';
+    }
+    $("extremesList").innerHTML = exHtml;
+
+    // Hourly table 00:00 - 23:00
+    let hHtml = "";
+    for (let hr = 0; hr < 24; hr++) {
+      const val = evalAdjusted(dayObj.date, hr);
+      const sl  = evalSlope(dayObj.date, hr);
+      const tr  = getTrendInfo(sl);
+      const isNowRow = isToday && now.getHours() === hr;
+      const pct = Math.min(100, Math.max(6, (val / 4.5) * 100));
+
+      let label = tr.text;
+      let cls = tr.key === "high" ? "st-high" : (tr.key === "low" ? "st-low" : "st-slack");
+      extremes.forEach(function (ex) {
+        if (Math.floor(ex.h) === hr) {
+          label = ex.type === "high" ? "Đỉnh Nước Lớn" : "Đáy Nước Ròng";
+          cls = ex.type === "high" ? "st-high" : "st-low";
+        }
+      });
+
+      hHtml +=
+        '<div class="hour-row' + (isNowRow ? " now" : "") + '">' +
+          '<strong>' + pad2(hr) + ':00</strong>' +
+          '<span style="font-weight:700">' + fmtM(val) + '</span>' +
+          '<div class="bar-bg"><div class="bar-fill ' + (tr.key === "low" ? "low" : "") + '" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+          '<span class="st-tag ' + cls + '">' + label + '</span>' +
+        '</div>';
+    }
+    $("hourlyList").innerHTML = hHtml;
+
+    renderQuickSwitch();
+    drawChart(dayObj, extremes, isToday ? curHour : null);
+  }
+
+  // Cached static chart layer for silky-smooth 60/120fps scrubbing
+  const _chartCache = {
+    key: "",
+    baseCanvas: null,
+    W: 0,
+    H: 0,
+    dpr: 1,
+    padL: 36,
+    padR: 12,
+    padT: 18,
+    padB: 26,
+    cw: 200,
+    ch: 140,
+    yMin: 0,
+    yMax: 4.5,
+    minV: 0,
+    maxV: 4,
+    date: "",
+    nowHour: null
+  };
+
+  function drawRoundRect(ctx, x, y, w, h, r) {
+    const rad = Math.min(r, w * 0.5, h * 0.5);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+  }
+
+  function drawChartOverlay() {
+    const canvas = $("tideCanvas");
+    if (!canvas || !_chartCache.baseCanvas || !_chartCache.date) return;
+    const W = _chartCache.W, H = _chartCache.H, dpr = _chartCache.dpr;
+    const padL = _chartCache.padL, padR = _chartCache.padR, padT = _chartCache.padT, padB = _chartCache.padB;
+    const cw = _chartCache.cw, ch = _chartCache.ch;
+    const yMin = _chartCache.yMin, yMax = _chartCache.yMax;
+    const minV = _chartCache.minV, maxV = _chartCache.maxV;
+    const isLight = document.body.classList.contains("light");
+
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(_chartCache.baseCanvas, 0, 0, W, H);
+
+    // Top-right min-max range badge inside chart
+    const rangeTxt = "Thấp " + fmtM(minV) + " · Cao " + fmtM(maxV);
+    ctx.font = "600 10.5px sans-serif";
+    const rTw = ctx.measureText(rangeTxt).width;
+    const rW = rTw + 12, rH = 19;
+    const rX = W - padR - rW, rY = 5;
+    drawRoundRect(ctx, rX, rY, rW, rH, 7);
+    ctx.fillStyle = isLight ? "rgba(226,236,247,0.9)" : "rgba(13,29,49,0.88)";
+    ctx.fill();
+    ctx.fillStyle = isLight ? "#526b88" : "#8ea9c9";
+    ctx.fillText(rangeTxt, rX + 6, rY + 13);
+
+    const activeH = state.hoverHour !== null ? state.hoverHour : _chartCache.nowHour;
+    if (activeH !== null) {
+      const av = evalAdjusted(_chartCache.date, activeH);
+      const ax = padL + (activeH / 24) * cw;
+      const ay = padT + (1 - (av - yMin) / Math.max(0.5, yMax - yMin)) * ch;
+      const isHover = state.hoverHour !== null;
+      const color = isHover ? "#f59e0b" : "#22c55e";
+      const tr = getTrendInfo(evalSlope(_chartCache.date, activeH));
+
+      // Vertical dashed guide line
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(ax, padT);
+      ctx.lineTo(ax, H - padB);
+      ctx.stroke();
+      ctx.restore();
+
+      // Soft outer halo + crisp active dot on curve
+      ctx.beginPath();
+      ctx.arc(ax, ay, isHover ? 10 : 8, 0, Math.PI * 2);
+      ctx.fillStyle = isHover ? "rgba(245, 158, 11, 0.26)" : "rgba(34, 197, 94, 0.22)";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(ax, ay, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Floating callout pill directly ON the chart showing Time + Water Level + Trend
+      const tipText = fmtHourMin(activeH) + " · " + fmtM(av) + " " + tr.arrow + " " + tr.text;
+      ctx.font = "700 11.5px sans-serif";
+      const tw = ctx.measureText(tipText).width;
+      const boxW = tw + 16;
+      const boxH = 24;
+      const boxX = Math.max(padL, Math.min(W - padR - boxW, ax - boxW * 0.5));
+      const placeBelow = ay < 46;
+      const boxY = placeBelow ? Math.min(H - padB - boxH - 4, ay + 12) : Math.max(4, ay - boxH - 11);
+
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 2;
+      drawRoundRect(ctx, boxX, boxY, boxW, boxH, 8);
+      ctx.fillStyle = isLight ? "rgba(11, 27, 46, 0.94)" : "rgba(7, 19, 33, 0.94)";
+      ctx.fill();
+      ctx.restore();
+
+      drawRoundRect(ctx, boxX, boxY, boxW, boxH, 8);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // Small pointer triangle toward the curve dot
+      const ptrX = Math.max(boxX + 8, Math.min(boxX + boxW - 8, ax));
+      ctx.beginPath();
+      if (placeBelow) {
+        ctx.moveTo(ptrX - 4, boxY);
+        ctx.lineTo(ptrX + 4, boxY);
+        ctx.lineTo(ptrX, boxY - 5);
+      } else {
+        ctx.moveTo(ptrX - 4, boxY + boxH);
+        ctx.lineTo(ptrX + 4, boxY + boxH);
+        ctx.lineTo(ptrX, boxY + boxH + 5);
+      }
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillText(tipText, boxX + 8, boxY + 16);
+    } else {
+      const hintTxt = "Chạm hoặc trượt ngang để xem giờ & mực nước";
+      ctx.font = "600 10.5px sans-serif";
+      const hTw = ctx.measureText(hintTxt).width;
+      const hW = Math.min(W - padL - rW - 14, hTw + 12);
+      if (hW > 90) {
+        drawRoundRect(ctx, padL, 5, hW, 19, 7);
+        ctx.fillStyle = isLight ? "rgba(226,236,247,0.9)" : "rgba(13,29,49,0.88)";
+        ctx.fill();
+        ctx.fillStyle = isLight ? "#0284c7" : "#38bdf8";
+        ctx.fillText(hintTxt, padL + 6, 18);
+      }
+    }
+  }
+
+  function drawChart(dayObj, extremes, nowHour) {
+    const canvas = $("tideCanvas");
+    if (!canvas || !canvas.parentElement) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = Math.max(260, Math.floor(rect.width));
+    const H = Math.max(190, Math.floor(rect.height));
+    const isLight = document.body.classList.contains("light");
+
+    if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+    }
+
+    const cacheKey = [
+      dayObj.date,
+      state.cfg.offsetCm,
+      state.cfg.offsetMin,
+      isLight ? 1 : 0,
+      W,
+      H,
+      dpr,
+      state.lastSync || "seed"
+    ].join("|");
+
+    _chartCache.date = dayObj.date;
+    _chartCache.nowHour = nowHour;
+
+    if (_chartCache.key !== cacheKey || !_chartCache.baseCanvas) {
+      const off = _chartCache.baseCanvas || document.createElement("canvas");
+      off.width = W * dpr;
+      off.height = H * dpr;
+      const octx = off.getContext("2d");
+      octx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const padL = 36, padR = 12, padT = 34, padB = 24;
+      const cw = W - padL - padR;
+      const ch = H - padT - padB;
+
+      const samples = [];
+      let minV = 99, maxV = -99;
+      for (let i = 0; i <= 96; i++) {
+        const hr = i * 0.25;
+        const v = evalAdjusted(dayObj.date, hr);
+        samples.push({ h: hr, v: v });
+        if (v < minV) minV = v;
+        if (v > maxV) maxV = v;
+      }
+      const yMin = Math.max(0, Math.floor((minV - 0.3) * 2) / 2);
+      const yMax = Math.ceil((maxV + 0.35) * 2) / 2;
+
+      function xOf(h) { return padL + (h / 24) * cw; }
+      function yOf(v) { return padT + (1 - (v - yMin) / Math.max(0.5, yMax - yMin)) * ch; }
+
+      octx.clearRect(0, 0, W, H);
+
+      // Grid lines
+      octx.strokeStyle = isLight ? "rgba(15,45,85,0.1)" : "rgba(148,197,255,0.12)";
+      octx.fillStyle = isLight ? "#526b88" : "#8ea9c9";
+      octx.font = "11px sans-serif";
+      octx.lineWidth = 1;
+      const steps = 4;
+      for (let i = 0; i <= steps; i++) {
+        const v = yMin + ((yMax - yMin) * i) / steps;
+        const y = yOf(v);
+        octx.beginPath(); octx.moveTo(padL, y); octx.lineTo(W - padR, y); octx.stroke();
+        octx.fillText(v.toFixed(1) + "m", 2, y + 4);
+      }
+      [0, 6, 12, 18, 24].forEach(function (hr) {
+        const x = xOf(hr);
+        octx.beginPath(); octx.moveTo(x, padT); octx.lineTo(x, H - padB); octx.stroke();
+        octx.fillText(pad2(hr) + "h", Math.min(W - 22, Math.max(padL, x - 9)), H - 7);
+      });
+
+      // Area gradient
+      const grad = octx.createLinearGradient(0, padT, 0, H - padB);
+      grad.addColorStop(0, "rgba(56, 189, 248, 0.36)");
+      grad.addColorStop(1, "rgba(56, 189, 248, 0.02)");
+      octx.beginPath();
+      octx.moveTo(xOf(samples[0].h), H - padB);
+      samples.forEach(function (p) { octx.lineTo(xOf(p.h), yOf(p.v)); });
+      octx.lineTo(xOf(24), H - padB);
+      octx.closePath();
+      octx.fillStyle = grad;
+      octx.fill();
+
+      // Curve
+      octx.beginPath();
+      samples.forEach(function (p, i) {
+        const x = xOf(p.h), y = yOf(p.v);
+        if (i === 0) octx.moveTo(x, y); else octx.lineTo(x, y);
+      });
+      octx.strokeStyle = isLight ? "#0284c7" : "#38bdf8";
+      octx.lineWidth = 2.6;
+      octx.stroke();
+
+      // Extremes dots
+      extremes.forEach(function (e) {
+        const x = xOf(e.h), y = yOf(e.v);
+        octx.beginPath();
+        octx.arc(x, y, 4.5, 0, Math.PI * 2);
+        octx.fillStyle = e.type === "high" ? "#38bdf8" : "#f59e0b";
+        octx.fill();
+        octx.strokeStyle = isLight ? "#fff" : "#071321";
+        octx.lineWidth = 1.8;
+        octx.stroke();
+      });
+
+      _chartCache.key = cacheKey;
+      _chartCache.baseCanvas = off;
+      _chartCache.W = W;
+      _chartCache.H = H;
+      _chartCache.dpr = dpr;
+      _chartCache.padL = padL;
+      _chartCache.padR = padR;
+      _chartCache.padT = padT;
+      _chartCache.padB = padB;
+      _chartCache.cw = cw;
+      _chartCache.ch = ch;
+      _chartCache.yMin = yMin;
+      _chartCache.yMax = yMax;
+      _chartCache.minV = minV;
+      _chartCache.maxV = maxV;
+    }
+
+    drawChartOverlay();
+  }
+
+  function renderDays() {
+    const list = state.days.filter(function (d) {
+      return state.pageFilter === "all" || String(d.page) === String(state.pageFilter);
+    });
+    $("daysTotal").textContent = list.length + " ngày";
+    const tStr = todayStr();
+    let html = "";
+    list.forEach(function (d) {
+      const ex = findDayExtremes(d.date);
+      const isSel = d.date === state.selectedDate;
+      let tags = "";
+      ex.forEach(function (e) {
+        tags += '<span class="mini-tag ' + e.type + '">' + (e.type === "high" ? "▲ " : "▼ ") + fmtHourMin(e.h) + " (" + fmtM(e.v) + ")</span>";
+      });
+      html +=
+        '<button class="day-item' + (isSel ? " selected" : "") + '" data-date="' + d.date + '" type="button">' +
+          '<div class="day-top">' +
+            '<span>' + dayOfWeekVN(d.date) + ', ' + d.date + (d.date === tStr ? ' · Hôm nay' : '') + '</span>' +
+            '<span style="font-size:11px;color:var(--muted)">Trang ' + d.page + '</span>' +
+          '</div>' +
+          '<div class="day-meta">Âm lịch: ' + d.lunar + '</div>' +
+          '<div class="day-ex">' + tags + '</div>' +
+        '</button>';
+    });
+    $("daysList").innerHTML = html || '<div style="font-size:12.5px;color:var(--muted);padding:10px 0">Chưa có dữ liệu trang này. Hãy nhấn Cập nhật.</div>';
+  }
+
+  function renderCalibration() {
+    const p = detectPreset();
+    document.querySelectorAll(".preset-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-preset") === p);
+    });
+    $("cmSlider").value = state.cfg.offsetCm;
+    $("minSlider").value = state.cfg.offsetMin;
+    $("cmVal").textContent = (state.cfg.offsetCm >= 0 ? "+" : "") + state.cfg.offsetCm + " cm";
+    $("minVal").textContent = (state.cfg.offsetMin >= 0 ? "+" : "") + state.cfg.offsetMin + " phút";
+
+    const dayObj = state.days.find(function (d) { return d.date === state.selectedDate; }) || state.days[0];
+    if (!dayObj) return;
+    let rows = "";
+    [0, 4, 8, 12, 16, 20].forEach(function (hr) {
+      const raw = dayObj.h[hr];
+      const adj = evalAdjusted(dayObj.date, hr);
+      const diff = adj - raw;
+      rows +=
+        '<tr>' +
+          '<td><strong>' + pad2(hr) + ':00</strong></td>' +
+          '<td>' + fmtM(raw) + '</td>' +
+          '<td style="color:var(--cyan);font-weight:700">' + fmtM(adj) + '</td>' +
+          '<td>' + (diff >= 0 ? "+" : "") + fmtNum(diff) + 'm</td>' +
+        '</tr>';
+    });
+    $("cmpBody").innerHTML = rows;
+  }
+
+
+  // OTA Version & Update Manager
+  const _otaState = {
+    checking: false,
+    applying: false,
+    pendingUpdate: null
+  };
+  const _pendingOtaChecks = {};
+  const _pendingOtaApplies = {};
+
+  window.__onAndroidOtaCheckResult = function (reqId, body) {
+    const cb = _pendingOtaChecks[reqId];
+    if (cb) {
+      delete _pendingOtaChecks[reqId];
+      cb(body);
+    }
+  };
+
+  window.__onAndroidOtaApplyResult = function (reqId, body) {
+    const cb = _pendingOtaApplies[reqId];
+    if (cb) {
+      delete _pendingOtaApplies[reqId];
+      cb(body);
+    }
+  };
+
+  function getActiveVersionMeta() {
+    if (window.AndroidTideBridge && typeof window.AndroidTideBridge.getAppVersionInfo === "function") {
+      try {
+        const info = JSON.parse(window.AndroidTideBridge.getAppVersionInfo());
+        return {
+          versionName: info.activeVersionName || info.versionName || APP_VER_NAME,
+          versionCode: info.activeVersionCode || info.versionCode || APP_VER_CODE,
+          hasOta: !!info.hasOta,
+          defaultRepo: info.defaultRepo || DEFAULT_REPO
+        };
+      } catch (e) {}
+    }
+    return {
+      versionName: APP_VER_NAME,
+      versionCode: APP_VER_CODE,
+      hasOta: false,
+      defaultRepo: DEFAULT_REPO
+    };
+  }
+
+  function renderOtaCard() {
+    const meta = getActiveVersionMeta();
+    const repo = (state.cfg.otaRepo || meta.defaultRepo || DEFAULT_REPO).trim();
+    if ($("otaBadge")) $("otaBadge").textContent = "v" + meta.versionName + (meta.hasOta ? " · OTA" : "");
+    if ($("curVerText")) $("curVerText").textContent = "v" + meta.versionName + " (" + meta.versionCode + ")";
+    if ($("otaRepoInput") && document.activeElement !== $("otaRepoInput")) {
+      $("otaRepoInput").value = repo;
+    }
+  }
+
+  function setOtaStatus(msg, kind) {
+    const box = $("otaStatusBox");
+    if (!box) return;
+    box.textContent = msg;
+    box.className = "ota-status-box" + (kind ? " " + kind : "");
+  }
+
+  function checkOtaVersion() {
+    if (_otaState.checking || _otaState.applying) return;
+    const meta = getActiveVersionMeta();
+    const repoInput = $("otaRepoInput") ? $("otaRepoInput").value.trim() : "";
+    const repo = repoInput || state.cfg.otaRepo || meta.defaultRepo || DEFAULT_REPO;
+    if (!/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(repo)) {
+      setOtaStatus("Tên kho GitHub không hợp lệ (đúng dạng: ten-user/ten-kho).", "err");
+      return;
+    }
+    state.cfg.otaRepo = repo;
+    saveCfg();
+
+    _otaState.checking = true;
+    _otaState.pendingUpdate = null;
+    if ($("btnApplyOta")) $("btnApplyOta").classList.remove("show");
+    if ($("checkVerIcon")) $("checkVerIcon").classList.add("spin");
+    if ($("latestVerText")) $("latestVerText").textContent = "Đang kiểm tra...";
+    setOtaStatus("Đang kết nối GitHub (" + repo + ") để kiểm tra phiên bản...", "");
+
+    const handleManifestText = function (rawText) {
+      _otaState.checking = false;
+      if ($("checkVerIcon")) $("checkVerIcon").classList.remove("spin");
+      if (!rawText) {
+        if ($("latestVerText")) $("latestVerText").textContent = "Lỗi kết nối";
+        setOtaStatus("Không tải được thông tin phiên bản. Hãy kiểm tra mạng hoặc đảm bảo kho GitHub đang ở chế độ Public và có file version.json.", "err");
+        return;
+      }
+      try {
+        const data = JSON.parse(rawText);
+        const remoteVer = String(data.versionName || data.version || "").trim();
+        const remoteCode = parseInt(data.versionCode || data.build || 0, 10);
+        const notes = String(data.notes || data.changelog || "").trim();
+        const htmlUrl = String(data.url || data.otaUrl || "").trim();
+        const sha256 = String(data.sha256 || "").trim();
+
+        if (!remoteVer || !remoteCode) {
+          if ($("latestVerText")) $("latestVerText").textContent = "Không hợp lệ";
+          setOtaStatus("Tệp version.json trên GitHub thiếu thông tin versionName/versionCode.", "err");
+          return;
+        }
+
+        if ($("latestVerText")) $("latestVerText").textContent = "v" + remoteVer + " (" + remoteCode + ")";
+
+        if (remoteCode > meta.versionCode) {
+          _otaState.pendingUpdate = {
+            repo: repo,
+            versionName: remoteVer,
+            versionCode: remoteCode,
+            url: htmlUrl,
+            sha256: sha256
+          };
+          if ($("btnApplyOtaText")) $("btnApplyOtaText").textContent = "Cập nhật ngay lên v" + remoteVer + " (OTA)";
+          if ($("btnApplyOta")) $("btnApplyOta").classList.add("show");
+          setOtaStatus("Phát hiện phiên bản mới v" + remoteVer + (notes ? " — " + notes : ". Bấm nút bên trên để cập nhật ngay."), "ok");
+          addLog("Có bản cập nhật OTA mới: v" + remoteVer);
+        } else {
+          setOtaStatus("Bạn đang sử dụng phiên bản mới nhất (v" + meta.versionName + ").", "ok");
+          addLog("Đã kiểm tra phiên bản: đang ở bản mới nhất v" + meta.versionName);
+        }
+      } catch (err) {
+        if ($("latestVerText")) $("latestVerText").textContent = "Lỗi định dạng";
+        setOtaStatus("Tệp version.json trên GitHub không đúng định dạng JSON.", "err");
+      }
+    };
+
+    if (window.AndroidTideBridge && typeof window.AndroidTideBridge.checkOtaUpdateAsync === "function") {
+      const reqId = "ota_chk_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+      const timer = setTimeout(function () {
+        delete _pendingOtaChecks[reqId];
+        handleManifestText("");
+      }, 12000);
+      _pendingOtaChecks[reqId] = function (body) {
+        clearTimeout(timer);
+        handleManifestText(body);
+      };
+      window.AndroidTideBridge.checkOtaUpdateAsync(repo, reqId);
+    } else {
+      const url = "https://raw.githubusercontent.com/" + repo + "/main/version.json?t=" + Date.now();
+      fetchWithTimeout(url, 9000).then(handleManifestText).catch(function () { handleManifestText(""); });
+    }
+  }
+
+  function applyOtaUpdate() {
+    if (_otaState.applying || !_otaState.pendingUpdate) return;
+    const upd = _otaState.pendingUpdate;
+    if (!(window.AndroidTideBridge && typeof window.AndroidTideBridge.downloadAndApplyOtaAsync === "function")) {
+      setOtaStatus("Chức năng cập nhật OTA trực tiếp chỉ hoạt động trong ứng dụng APK trên Android.", "err");
+      return;
+    }
+
+    _otaState.applying = true;
+    if ($("btnApplyOta")) $("btnApplyOta").disabled = true;
+    setOtaStatus("Đang tải gói cập nhật v" + upd.versionName + " qua HTTPS và kiểm tra bảo mật...", "");
+
+    const reqId = "ota_app_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+    const timer = setTimeout(function () {
+      delete _pendingOtaApplies[reqId];
+      _otaState.applying = false;
+      if ($("btnApplyOta")) $("btnApplyOta").disabled = false;
+      setOtaStatus("Hết thời gian tải bản cập nhật OTA. Vui lòng thử lại.", "err");
+    }, 15000);
+
+    _pendingOtaApplies[reqId] = function (rawRes) {
+      clearTimeout(timer);
+      _otaState.applying = false;
+      if ($("btnApplyOta")) $("btnApplyOta").disabled = false;
+      try {
+        const res = JSON.parse(rawRes || "{}");
+        if (res.ok) {
+          setOtaStatus("Cập nhật thành công lên v" + res.versionName + "! Đang khởi động lại giao diện...", "ok");
+          addLog("Cập nhật OTA thành công lên v" + res.versionName);
+          showToast("Đã cập nhật lên v" + res.versionName + "!");
+          setTimeout(function () {
+            if (window.AndroidTideBridge && typeof window.AndroidTideBridge.reloadApp === "function") {
+              window.AndroidTideBridge.reloadApp();
+            } else {
+              window.location.reload();
+            }
+          }, 750);
+        } else {
+          setOtaStatus(res.error || "Không thể áp dụng bản cập nhật OTA.", "err");
+        }
+      } catch (e) {
+        setOtaStatus("Phản hồi cập nhật OTA không hợp lệ.", "err");
+      }
+    };
+
+    window.AndroidTideBridge.downloadAndApplyOtaAsync(
+      upd.repo,
+      upd.url || "",
+      upd.sha256 || "",
+      upd.versionName,
+      upd.versionCode,
+      reqId
+    );
+  }
+
+  function renderSettings() {
+    document.querySelectorAll("#themeRow .seg-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-theme") === state.cfg.theme);
+    });
+    document.body.classList.toggle("light", state.cfg.theme === "light");
+    const isNative = !!(window.AndroidTideBridge && (typeof window.AndroidTideBridge.fetchTheGioiMoiCauAsync === "function" || typeof window.AndroidTideBridge.fetchTheGioiMoiCau === "function"));
+    $("bridgeMode").textContent = isNative ? "APK Native HTTPS" : "Chế độ Web/PWA";
+    renderOtaCard();
+  }
+
+  function renderLogs() {
+    $("logBox").innerHTML = state.logs.length
+      ? state.logs.map(function (l) { return "<div>" + l + "</div>"; }).join("")
+      : "Chưa có nhật ký.";
+  }
+
+  let _renderRafId = 0;
+
+  function renderTabIfDirty(tab) {
+    if (!state.dirty[tab]) return;
+    state.dirty[tab] = false;
+    if (tab === "today") renderToday();
+    else if (tab === "days") renderDays();
+    else if (tab === "cal") renderCalibration();
+    else if (tab === "settings") renderSettings();
+  }
+
+  function renderAll() {
+    state.dirty.today = true;
+    state.dirty.days = true;
+    state.dirty.cal = true;
+    state.dirty.settings = true;
+    // Keep theme applied globally without rebuilding hidden tabs
+    document.body.classList.toggle("light", state.cfg.theme === "light");
+    if (_renderRafId) return;
+    _renderRafId = window.requestAnimationFrame(function () {
+      _renderRafId = 0;
+      renderTabIfDirty(state.activeTab);
+    });
+  }
+
+  function triggerAutoSync(reason) {
+    const nowMs = Date.now();
+    if (state.syncing || (nowMs - state.lastAutoTriggerAt < 2500)) return;
+    state.lastAutoTriggerAt = nowMs;
+    if (reason) addLog(reason + " — tự động cập nhật.");
+    syncAll(false);
+  }
+
+  window.__onAndroidAppResume = function () {
+    triggerAutoSync("Mở lại ứng dụng");
+  };
+
+  function updateClock() {
+    const d = new Date();
+    $("liveClock").textContent = pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+    if (d.getSeconds() === 0) {
+      state.dirty.today = true;
+      if (state.activeTab === "today") renderTabIfDirty("today");
+    }
+  }
+
+  function bindEvents() {
+    // Bottom Tabs (lazy per-tab render for instant, lag-free switching)
+    const navBtns = document.querySelectorAll(".nav-btn");
+    const tabPanes = document.querySelectorAll(".tab-pane");
+    navBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const target = btn.getAttribute("data-tab");
+        if (target === state.activeTab) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        state.activeTab = target;
+        navBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+        tabPanes.forEach(function (p) { p.classList.toggle("active", p.id === "tab-" + target); });
+        window.scrollTo(0, 0);
+        window.requestAnimationFrame(function () {
+          renderTabIfDirty(target);
+        });
+      });
+    });
+
+    // Day navigation on Today tab (Prev / Next / Return to Today / Open Calendar)
+    function stepSelectedDay(delta) {
+      if (!state.days.length) return;
+      let idx = state.days.findIndex(function (d) { return d.date === state.selectedDate; });
+      if (idx < 0) idx = 0;
+      const targetIdx = idx + delta;
+      if (targetIdx < 0) {
+        showToast("Đã đến ngày sớm nhất có trong dữ liệu (" + state.days[0].date + ")");
+        return;
+      }
+      if (targetIdx >= state.days.length) {
+        showToast("Đã đến ngày cuối dữ liệu (" + state.days[state.days.length - 1].date + "). Hãy bấm Cập nhật.");
+        return;
+      }
+      state.selectedDate = state.days[targetIdx].date;
+      state.hoverHour = null;
+      renderAll();
+    }
+
+    function goToToday() {
+      const tStr = todayStr();
+      const found = state.days.find(function (d) { return d.date === tStr; });
+      state.selectedDate = found ? found.date : state.days[0].date;
+      state.hoverHour = null;
+      renderAll();
+      showToast("Đã quay về hôm nay (" + state.selectedDate + ")");
+    }
+
+    if ($("btnPrevDay")) $("btnPrevDay").addEventListener("click", function () { stepSelectedDay(-1); });
+    if ($("btnNextDay")) $("btnNextDay").addEventListener("click", function () { stepSelectedDay(1); });
+    if ($("btnHourlyPrev")) $("btnHourlyPrev").addEventListener("click", function () { stepSelectedDay(-1); });
+    if ($("btnHourlyNext")) $("btnHourlyNext").addEventListener("click", function () { stepSelectedDay(1); });
+    if ($("btnHourlyDate")) {
+      $("btnHourlyDate").addEventListener("click", function () {
+        if (state.selectedDate !== todayStr()) goToToday();
+        else document.querySelector('.nav-btn[data-tab="days"]').click();
+      });
+    }
+    if ($("btnGoToday")) $("btnGoToday").addEventListener("click", goToToday);
+    if ($("btnDatePick")) {
+      $("btnDatePick").addEventListener("click", function () {
+        document.querySelector('.nav-btn[data-tab="days"]').click();
+      });
+    }
+
+    // Quick switch on Today tab (3 river stations)
+    $("quickSG").addEventListener("click", function () { applyPreset("sg"); showToast("Đã chuyển: Sông Sài Gòn (-12p gốc)"); });
+    $("quickNB").addEventListener("click", function () { applyPreset("nb"); showToast("Đã chuyển: Sông Soài Rạp (-66p so với SG, +5cm)"); });
+    if ($("quickDN")) $("quickDN").addEventListener("click", function () { applyPreset("dn"); showToast("Đã chuyển: Bến Đồng Nai (+35p so với SG)"); });
+
+    // Manual sync button (top bar only)
+    $("btnSyncTop").addEventListener("click", function () { syncAll(true); });
+
+    // Multi-day page filter & selection
+    document.querySelectorAll(".page-pills .pill").forEach(function (p) {
+      p.addEventListener("click", function () {
+        state.pageFilter = p.getAttribute("data-page");
+        document.querySelectorAll(".page-pills .pill").forEach(function (x) { x.classList.toggle("active", x === p); });
+        renderDays();
+      });
+    });
+    $("daysList").addEventListener("click", function (ev) {
+      const btn = ev.target.closest(".day-item");
+      if (!btn) return;
+      state.selectedDate = btn.getAttribute("data-date");
+      state.hoverHour = null;
+      renderAll();
+      document.querySelector('.nav-btn[data-tab="today"]').click();
+    });
+
+    // Calibration presets & sliders
+    document.querySelectorAll(".preset-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const k = b.getAttribute("data-preset");
+        applyPreset(k);
+        showToast("Đã chọn: " + PRESETS[k].name);
+      });
+    });
+    $("cmSlider").addEventListener("input", function (e) {
+      state.cfg.offsetCm = parseInt(e.target.value, 10) || 0;
+      saveCfg(); renderAll();
+    });
+    $("minSlider").addEventListener("input", function (e) {
+      state.cfg.offsetMin = parseInt(e.target.value, 10) || 0;
+      saveCfg(); renderAll();
+    });
+    document.querySelectorAll(".step-btn[data-cm]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const d = parseInt(b.getAttribute("data-cm"), 10);
+        state.cfg.offsetCm = d === 0 ? 0 : Math.max(-100, Math.min(100, state.cfg.offsetCm + d));
+        saveCfg(); renderAll();
+      });
+    });
+    document.querySelectorAll(".step-btn[data-min]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const d = parseInt(b.getAttribute("data-min"), 10);
+        state.cfg.offsetMin = d === 0 ? 0 : Math.max(-180, Math.min(180, state.cfg.offsetMin + d));
+        saveCfg(); renderAll();
+      });
+    });
+
+    // Settings
+    document.querySelectorAll("#themeRow .seg-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.cfg.theme = b.getAttribute("data-theme");
+        saveCfg(); renderAll();
+      });
+    });
+    $("btnClearLog").addEventListener("click", function () {
+      state.logs = []; renderLogs();
+    });
+
+    if ($("btnCheckUpdate")) $("btnCheckUpdate").addEventListener("click", checkOtaVersion);
+    if ($("btnApplyOta")) $("btnApplyOta").addEventListener("click", applyOtaUpdate);
+    if ($("btnSaveRepo")) {
+      $("btnSaveRepo").addEventListener("click", function () {
+        const val = $("otaRepoInput") ? $("otaRepoInput").value.trim() : "";
+        if (!/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(val)) {
+          showToast("Sai định dạng kho (ví dụ: user/repo)");
+          return;
+        }
+        state.cfg.otaRepo = val;
+        saveCfg();
+        showToast("Đã lưu kho GitHub OTA");
+      });
+    }
+
+    function triggerPinShortcut() {
+      const statusEl = $("pinStatusText");
+      if (window.AndroidTideBridge && typeof window.AndroidTideBridge.pinToHomeScreen === "function") {
+        const res = window.AndroidTideBridge.pinToHomeScreen();
+        if (res === "OK") {
+          const msg = "Đã gửi yêu cầu ghim! Nếu máy hiện hộp thoại xác nhận, hãy bấm 'Thêm'. Nếu không thấy, bấm 'Mở Cài đặt quyền lối tắt' -> Quyền -> bật 'Tạo lối tắt màn hình chính'.";
+          if (statusEl) statusEl.textContent = msg;
+          addLog("Đã gọi lệnh ghim biểu tượng ra màn hình chính.");
+          showToast("Đã gửi yêu cầu ghim ra màn hình chính");
+        } else if (res === "UNSUPPORTED") {
+          const msg = "Trình khởi chạy hiện tại chưa cho phép ghim tự động. Hãy bấm 'Mở Cài đặt quyền lối tắt' để bật quyền 'Tạo lối tắt màn hình chính'.";
+          if (statusEl) statusEl.textContent = msg;
+          addLog("Launcher chưa hỗ trợ ghim tự động.");
+          showToast("Cần bật quyền Tạo lối tắt màn hình chính");
+        } else {
+          const msg = "Chưa ghim được (" + res + "). Hãy bấm 'Mở Cài đặt quyền lối tắt' -> Quyền -> bật 'Tạo lối tắt màn hình chính' rồi thử lại.";
+          if (statusEl) statusEl.textContent = msg;
+          addLog("Ghim lối tắt bị từ chối: " + res);
+          showToast("Hãy cấp quyền Tạo lối tắt màn hình chính");
+        }
+      } else {
+        const msg = "Bạn đang xem bản web. Trên Chrome, chạm dấu 3 chấm (⋮) góc trên phải -> chọn 'Thêm vào màn hình chính'.";
+        if (statusEl) statusEl.textContent = msg;
+        showToast("Mở menu Chrome (⋮) -> Thêm vào màn hình chính");
+      }
+    }
+
+    if ($("btnPinSettings")) $("btnPinSettings").addEventListener("click", triggerPinShortcut);
+    if ($("btnOpenPerm")) {
+      $("btnOpenPerm").addEventListener("click", function () {
+        if (window.AndroidTideBridge && typeof window.AndroidTideBridge.openAppSettings === "function") {
+          window.AndroidTideBridge.openAppSettings();
+        } else {
+          showToast("Chỉ hoạt động khi chạy trong file APK trên Android");
+        }
+      });
+    }
+
+    // Chart tap/horizontal scrub with rAF + cached base layer (vertical page scroll preserved)
+    const canvas = $("tideCanvas");
+    let startX = 0, startY = 0, gestureLock = null;
+    let cachedRect = null;
+    let rafId = 0;
+    let pendingClientX = null;
+
+    function flushHoverDraw() {
+      rafId = 0;
+      if (pendingClientX === null) return;
+      const rect = cachedRect || canvas.getBoundingClientRect();
+      const padL = _chartCache.padL || 36;
+      const padR = _chartCache.padR || 12;
+      const rel = (pendingClientX - rect.left - padL) / Math.max(10, rect.width - padL - padR);
+      state.hoverHour = Math.max(0, Math.min(23.98, rel * 24));
+      if (_chartCache.baseCanvas && _chartCache.date) {
+        drawChartOverlay();
+      } else {
+        const dayObj = state.days.find(function (d) { return d.date === state.selectedDate; }) || state.days[0];
+        if (dayObj) drawChart(dayObj, findDayExtremes(dayObj.date), dayObj.date === todayStr() ? (new Date().getHours() + new Date().getMinutes() / 60) : null);
+      }
+    }
+
+    function scheduleHoverFromClientX(clientX) {
+      pendingClientX = clientX;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(flushHoverDraw);
+      }
+    }
+
+    canvas.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      gestureLock = null;
+      cachedRect = canvas.getBoundingClientRect();
+    }, { passive: true });
+
+    canvas.addEventListener("touchmove", function (e) {
+      if (e.touches.length !== 1) return;
+      const tx = e.touches[0].clientX;
+      const ty = e.touches[0].clientY;
+      if (gestureLock === null) {
+        const dx = Math.abs(tx - startX);
+        const dy = Math.abs(ty - startY);
+        if (dx < 5 && dy < 5) return;
+        gestureLock = dx >= dy ? "h" : "v";
+      }
+      if (gestureLock === "h") {
+        if (e.cancelable) e.preventDefault();
+        scheduleHoverFromClientX(tx);
+      }
+    }, { passive: false });
+
+    canvas.addEventListener("touchend", function () {
+      gestureLock = null;
+      cachedRect = null;
+    }, { passive: true });
+
+    canvas.addEventListener("touchcancel", function () {
+      gestureLock = null;
+      cachedRect = null;
+    }, { passive: true });
+
+    canvas.addEventListener("click", function (e) {
+      cachedRect = canvas.getBoundingClientRect();
+      scheduleHoverFromClientX(e.clientX);
+    });
+    canvas.addEventListener("mousemove", function (e) {
+      if (e.buttons === 1) {
+        if (!cachedRect) cachedRect = canvas.getBoundingClientRect();
+        scheduleHoverFromClientX(e.clientX);
+      }
+    });
+    canvas.addEventListener("mouseup", function () { cachedRect = null; });
+    canvas.addEventListener("mouseleave", function () { cachedRect = null; });
+
+    // Auto sync every time user enters/returns to the app or reconnects to network
+    window.addEventListener("online", function () { triggerAutoSync("Có mạng trở lại"); });
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) triggerAutoSync("Quay lại ứng dụng");
+    });
+    window.addEventListener("pageshow", function (ev) {
+      if (ev && ev.persisted) triggerAutoSync("Mở lại trang");
+    });
+    window.addEventListener("resize", function () { state.dirty.today = true; if (state.activeTab === "today") renderTabIfDirty("today"); });
+  }
+
+  loadStorage();
+  bindEvents();
+  document.body.classList.toggle("light", state.cfg.theme === "light");
+  renderTabIfDirty("today");
+  updateClock();
+  setInterval(updateClock, 1000);
+  triggerAutoSync("Khởi động ứng dụng");
+})();
+</script>
+</body>
+</html>
