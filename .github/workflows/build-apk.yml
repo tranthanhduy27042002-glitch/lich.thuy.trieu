@@ -1,4 +1,4 @@
-name: Build Signed Android APK v6
+name: Build Signed Android APK v7.0
 
 on:
   push:
@@ -20,15 +20,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Auto-extract v6 ZIP archive
+      - name: Auto-extract v7.0 ZIP archive
         run: |
-          ZIP_FILE=$(find . -maxdepth 3 -type f -iname "*v6*.zip" | head -n 1)
+          ZIP_FILE=$(find . -maxdepth 3 -type f -iname "*v7*.zip" | sort -V | tail -n 1)
           if [ -z "$ZIP_FILE" ]; then
             ZIP_FILE=$(find . -maxdepth 3 -type f -iname "*.zip" | sort -V | tail -n 1)
           fi
           if [ -n "$ZIP_FILE" ]; then
             echo "Dang giai nen: $ZIP_FILE"
-            rm -rf app settings.gradle.kts build.gradle.kts gradle.properties
+            rm -rf app ota version.json settings.gradle.kts build.gradle.kts gradle.properties
             unzip -qo "$ZIP_FILE" -x ".github/*" -d .
           fi
           if [ ! -f settings.gradle.kts ]; then
@@ -76,7 +76,7 @@ jobs:
             -keypass "SaigonTide#2026!" \
             -dname "CN=ThuyTrieuSaiGon, OU=Personal, O=SaigonTide, L=HoChiMinh, C=VN"
 
-      - name: Build Optimized Signed Release APK (v6)
+      - name: Build Optimized Signed Release APK (v7.0)
         run: |
           set -o pipefail
           gradle assembleRelease \
@@ -96,14 +96,14 @@ jobs:
           if [ -n "$APKSIGNER" ]; then
             "$APKSIGNER" verify --verbose --print-certs "$APK"
           fi
-          OUT_APK="app/build/outputs/apk/release/ThuyTrieuSaiGon-v1.0.4-release.apk"
+          OUT_APK="app/build/outputs/apk/release/ThuyTrieuSaiGon-v2.0.0-release.apk"
           cp "$APK" "$OUT_APK"
           SHA=$(sha256sum "$OUT_APK" | awk '{print $1}')
           SIZE=$(du -h "$OUT_APK" | awk '{print $1}')
-          echo "$SHA  ThuyTrieuSaiGon-v1.0.4-release.apk" > app/build/outputs/apk/release/SHA256.txt
+          echo "$SHA  ThuyTrieuSaiGon-v2.0.0-release.apk" > app/build/outputs/apk/release/SHA256.txt
           {
-            echo "### Build APK v6 thanh cong"
-            echo "- **File:** \`ThuyTrieuSaiGon-v1.0.4-release.apk\`"
+            echo "### Build APK v7.0 (v2.0.0) thanh cong"
+            echo "- **File:** \`ThuyTrieuSaiGon-v2.0.0-release.apk\`"
             echo "- **Dung luong:** **$SIZE**"
             echo "- **SHA-256:** \`$SHA\`"
           } >> "$GITHUB_STEP_SUMMARY"
@@ -123,9 +123,9 @@ jobs:
       - name: Upload Signed APK Artifact
         uses: actions/upload-artifact@v6
         with:
-          name: ThuyTrieuSaiGon-APK-v1.0.4
+          name: ThuyTrieuSaiGon-APK-v2.0.0
           retention-days: 30
           path: |
-            app/build/outputs/apk/release/ThuyTrieuSaiGon-v1.0.4-release.apk
+            app/build/outputs/apk/release/ThuyTrieuSaiGon-v2.0.0-release.apk
             app/build/outputs/apk/release/SHA256.txt
             
