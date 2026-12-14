@@ -1,7 +1,7 @@
 {
-  "versionName": "2.0.3",
-  "versionCode": 203,
+  "versionName": "2.0.4",
+  "versionCode": 204,
   "url": "https://raw.githubusercontent.com/tranthanhduy27042002-glitch/lich.thuy.trieu/main/ota/index.html",
-  "sha256": "ef89f5a3cda8ce587ec7a9386e72d6f755381d4f7b34cc69c43d0e8be84f1c98",
-  "notes": "Bản v7.0.3 (v2.0.3): Gộp Trạng thái kết nối & Bảo mật vào mục Người phát triển, sắp xếp lại Tab Cài đặt tinh gọn, dễ nhìn hơn."
+  "sha256": "f105e953bee623f9095f75a4e0e3b120960d17638efedbc0edc48a781d17f533",
+  "notes": "Bản v7.0.4 (v2.0.4): Thay nút chọn nhanh thành Cảng Hiệp Phước (-76p so với Sài Gòn, +6cm) kèm thuật toán bù bất đối xứng Đỉnh Nước Lớn / Đáy Nước Ròng."
 }
