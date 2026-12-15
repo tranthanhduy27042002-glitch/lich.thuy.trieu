@@ -1,7 +1,7 @@
 {
-  "versionName": "2.0.5",
-  "versionCode": 205,
+  "versionName": "2.1.0",
+  "versionCode": 210,
   "url": "https://raw.githubusercontent.com/tranthanhduy27042002-glitch/lich.thuy.trieu/main/ota/index.html",
-  "sha256": "99808936beca3b011fb374a6be5b810e802a071fb0e4e9e657bb01a7389c9628",
-  "notes": "Bản v7.0.5 (v2.0.5): Khắc phục lỗi gắn nhãn Đỉnh Nước Lớn / Đáy Nước Ròng sai giờ trong bảng Chi tiết từng giờ, hiển thị chính xác từng phút (Đỉnh/Đáy HH:MM) đồng bộ hoàn toàn với mực nước và biểu đồ."
+  "sha256": "8b0797bcd00df1364e3fdbbf96b64ff69c7a8ab1ebc6c1e16403f2b36c58b033",
+  "notes": "Bản v7.1.0 (v2.1.0): Nút Về hôm nay tự đổi bên trái/phải theo ngày đang xem, biểu đồ chuyển Thấp/Cao sang trái kèm nút trở về thời gian thực, bỏ ghim màn hình, cho phép chọn tối đa 3 sông hiển thị ở Tab Hôm nay."
 }
