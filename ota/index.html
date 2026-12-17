@@ -116,7 +116,7 @@
 <div class="preset-grid">
 <button class="preset-btn" data-preset="dn" type="button">
 <div class="preset-name">Đồng Nai</div>
-<div class="preset-desc">Trễ +35p so với Sài Gòn (+23p gốc), -6 cm</div>
+<div class="preset-desc">Thực đo +26p sau Sài Gòn (+14p gốc), -6 cm</div>
 </button>
 <button class="preset-btn active" data-preset="sg" type="button">
 <div class="preset-name">Sài Gòn</div>
@@ -132,7 +132,7 @@
 </button>
 <button class="preset-btn" data-preset="tdm" type="button">
 <div class="preset-name">Thủ Dầu Một</div>
-<div class="preset-desc">Trễ +90p so với Sài Gòn (+78p gốc), +8 cm</div>
+<div class="preset-desc">Trễ +90p so với Sài Gòn (+78p gốc), -10 cm</div>
 </button>
 <button class="preset-btn" data-preset="tl" type="button">
 <div class="preset-name">Thiềng Liềng</div>
@@ -140,7 +140,7 @@
 </button>
 <button class="preset-btn span-2" data-preset="cg" type="button">
 <div class="preset-name">Cần Giờ</div>
-<div class="preset-desc">Sớm -135p so với Sài Gòn (-147p gốc), -10 cm</div>
+<div class="preset-desc">Sớm -135p so với Sài Gòn (-147p gốc), +16 cm</div>
 </button>
 </div>
 <div class="slider-row">
@@ -216,12 +216,12 @@ Chạm để chọn tối đa 3 khu vực hiển thị trên thanh chuyển nhan
 <div class="card">
 <div class="section-head">
 <div class="section-title">Phiên bản &amp; Cập nhật OTA</div>
-<div id="otaBadge" class="section-sub">v2.1.3</div>
+<div id="otaBadge" class="section-sub">v2.1.4</div>
 </div>
 <div class="ver-grid">
 <div class="ver-box">
 <div class="ver-lbl">Hiện tại</div>
-<div id="curVerText" class="ver-val hi">v2.1.3 (213)</div>
+<div id="curVerText" class="ver-val hi">v2.1.4 (214)</div>
 </div>
 <div class="ver-box">
 <div class="ver-lbl">Mới nhất</div>
@@ -250,7 +250,7 @@ Chạm để chọn tối đa 3 khu vực hiển thị trên thanh chuyển nhan
 </div>
 <div class="dev-banner">
 <span class="dev-name">by ThanhDuy2k2</span>
-<span class="dev-ver">v2.1.3 · v7.1.3</span>
+<span class="dev-ver">v2.1.4 · v7.1.4</span>
 </div>
 <div class="sec-list">
 <div class="sec-item"><span class="sec-k">Nguồn dữ liệu</span><span class="sec-v">thegioimoicau.com</span></div>
@@ -286,19 +286,19 @@ Chạm để chọn tối đa 3 khu vực hiển thị trên thanh chuyển nhan
 "use strict";
 const STORAGE_DATA = "sg_tide_tgmc_v6_data";
 const STORAGE_CFG  = "sg_tide_tgmc_v6_cfg";
-const APP_VER_NAME = "2.1.3";
-const APP_VER_CODE = 213;
+const APP_VER_NAME = "2.1.4";
+const APP_VER_CODE = 214;
 const DEFAULT_REPO = "tranthanhduy27042002-glitch/lich.thuy.trieu";
 const STATION_ORDER = ["dn", "sg", "hp", "nb", "tdm", "tl", "cg"];
 const DEFAULT_QUICK_STATIONS = ["dn", "sg", "hp"];
 const PRESETS = {
-dn:  { name: "Đồng Nai",      min: 23,   cm: -6,  asym: false, sub: "+35p so với SG · -6cm" },
+dn:  { name: "Đồng Nai",      min: 14,   cm: -6,  asym: false, sub: "+26p sau SG · -6cm" },
 sg:  { name: "Sài Gòn",       min: -12,  cm: 0,   asym: false, sub: "Chuẩn thực tế · 0cm" },
 hp:  { name: "Hiệp Phước",    min: -11,  cm: 6,   asym: true,  sub: "Thực đo -11p, +6cm · bù BĐX" },
 nb:  { name: "Sông Soài Rạp", min: -78,  cm: 5,   asym: false, sub: "-66p so với SG · +5cm" },
-tdm: { name: "Thủ Dầu Một",   min: 78,   cm: 8,   asym: false, sub: "+90p so với SG · +8cm" },
+tdm: { name: "Thủ Dầu Một",   min: 78,   cm: -10, asym: false, sub: "+90p sau SG · -10cm" },
 tl:  { name: "Thiềng Liềng",  min: -141, cm: 14,  asym: false, sub: "-129p so với SG · +14cm" },
-cg:  { name: "Cần Giờ",       min: -147, cm: -10, asym: false, sub: "-135p so với SG · -10cm" }
+cg:  { name: "Cần Giờ",       min: -147, cm: 16,  asym: false, sub: "-135p so với SG · +16cm" }
 };
 function normalizeQuickStations(arr) {
 if (!Array.isArray(arr)) return DEFAULT_QUICK_STATIONS.slice();
@@ -332,7 +332,7 @@ selectedDate: null,
 pageFilter: "all",
 activeTab: "today",
 dirty: { today: true, days: true, cal: true, settings: true },
-cfg: { offsetCm: 0, offsetMin: -12, asym: false, quickStations: ["dn", "sg", "hp"], theme: "dark", otaRepo: DEFAULT_REPO, v701Migrated: true, v711Migrated: true, v713Migrated: true },
+cfg: { offsetCm: 0, offsetMin: -12, asym: false, quickStations: ["dn", "sg", "hp"], theme: "dark", otaRepo: DEFAULT_REPO, v701Migrated: true, v711Migrated: true, v713Migrated: true, v714Migrated: true },
 syncing: false,
 lastSync: null,
 lastAutoTriggerAt: 0,
@@ -400,6 +400,18 @@ state.cfg.offsetCm = 14;
 state.cfg.offsetCm = -6;
 }
 state.cfg.v713Migrated = true;
+saveCfg();
+}
+if (!state.cfg.v714Migrated) {
+if (state.cfg.offsetMin === 23 && (state.cfg.offsetCm === -6 || state.cfg.offsetCm === 0)) {
+state.cfg.offsetMin = 14;
+state.cfg.offsetCm = -6;
+} else if (state.cfg.offsetMin === -147 && state.cfg.offsetCm === -10) {
+state.cfg.offsetCm = 16;
+} else if (state.cfg.offsetMin === 78 && state.cfg.offsetCm === 8) {
+state.cfg.offsetCm = -10;
+}
+state.cfg.v714Migrated = true;
 saveCfg();
 }
 state.cfg.quickStations = normalizeQuickStations(state.cfg.quickStations);
