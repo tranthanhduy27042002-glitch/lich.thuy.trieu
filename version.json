@@ -1,7 +1,7 @@
 {
-  "versionName": "2.1.3",
-  "versionCode": 213,
+  "versionName": "2.1.4",
+  "versionCode": 214,
   "url": "https://raw.githubusercontent.com/tranthanhduy27042002-glitch/lich.thuy.trieu/main/ota/index.html",
-  "sha256": "8ad23d9194bffda343d756a11b244f676ef061ae8fad96f8ddba7ffb2376b1ae",
-  "notes": "Bản v7.1.3 (v2.1.3): Nâng mực nước cửa sông Thiềng Liềng (+14cm cao hơn Sài Gòn), hạ nhẹ Đồng Nai (-6cm thấp hơn Sài Gòn) và rút gọn thông báo chuyển sông chỉ hiển thị tên sông."
+  "sha256": "4cabbcac257f985a27e4185ecad1d80de936ead87205c12f03addea23b3e1258",
+  "notes": "Bản v7.1.4 (v2.1.4): Hiệu chỉnh thực đo Đồng Nai (+14p gốc / +26p sau Sài Gòn, -6cm, khớp mốc 16:05 bắt đầu Nước Lớn) và đồng bộ lại chuẩn độ cao toàn bộ 7 tuyến sông từ cửa biển lên thượng lưu."
 }
