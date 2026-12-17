@@ -1,7 +1,7 @@
 {
-  "versionName": "2.1.1",
-  "versionCode": 211,
+  "versionName": "2.1.2",
+  "versionCode": 212,
   "url": "https://raw.githubusercontent.com/tranthanhduy27042002-glitch/lich.thuy.trieu/main/ota/index.html",
-  "sha256": "b1697162eef59b12a2b24d200efcf325dae15b2b376fcca8628315f41b8a7925",
-  "notes": "Bản v7.1.1 (v2.1.1): Hiệu chỉnh chuẩn thực đo Cảng Hiệp Phước (-11p gốc, +6cm · bù Đỉnh/Đáy khớp 13:55 đứng nước sắp lớn), tối ưu tiết kiệm pin khi chạy nền, giảm độ trễ và thu gọn dung lượng ứng dụng."
+  "sha256": "5e0ce821e156dfc54ac4de1892b0a127bf1bebff723a6039245fbcf5dd944678",
+  "notes": "Bản v7.1.2 (v2.1.2): Rút gọn tên Đồng Nai, Sài Gòn, Hiệp Phước và bổ sung khu vực Thiềng Liềng (-129p so với Sài Gòn / -141p gốc, -8cm, khớp mốc 13:30 bắt đầu lớn)."
 }
