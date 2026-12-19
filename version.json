@@ -1,7 +1,7 @@
 {
-  "versionName": "2.1.5",
-  "versionCode": 215,
+  "versionName": "2.2.0",
+  "versionCode": 220,
   "url": "https://raw.githubusercontent.com/tranthanhduy27042002-glitch/lich.thuy.trieu/main/ota/index.html",
-  "sha256": "ed5258cb008d7bcb7dfa1cec1f4d56b80fad6337a1d2138d5a5792c424cfda32",
-  "notes": "Bản v7.1.5 (v2.1.5): Xóa hoàn toàn Sông Soài Rạp, nâng cấp Lịch ngày 4 trang (1-7, 8-15, 16-22, 23-31) tự động nhảy trang và làm nổi bật hôm nay, tự xóa dữ liệu cũ quá 5 ngày, ưu tiên đồng bộ siêu tốc lần đầu trong ngày."
+  "sha256": "150374e20f8beb37c3b84bb03c50faeed0fd522b737dab8c4cbd9aac8080d5eb",
+  "notes": "Bản v7.2.0 (v2.2.0): Nâng cấp giao diện biểu đồ tương tác 24 giờ / 72 giờ hỗ trợ phóng to thu nhỏ (1.0x–4.0x), kéo ngang, mốc BĐ I/II/III, nhãn NL/NR trực tiếp trên đường cong và bảng từng giờ có tốc độ diễn biến cm/giờ."
 }
