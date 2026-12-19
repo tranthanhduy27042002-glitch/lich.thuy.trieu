@@ -4,6 +4,7 @@ import re
 import subprocess
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 
 VN_TZ = timezone(timedelta(hours=7))
 OUTPUT_FILE = "tide_data.json"
@@ -61,36 +62,87 @@ UA = (
 )
 
 
+class TableExtractor(HTMLParser):
+    """Đọc toàn bộ thẻ <table> -> danh sách dòng -> danh sách ô chữ sạch."""
+
+    def __init__(self):
+        super().__init__()
+        self.tables = []
+        self._in_table = 0
+        self._cur_table = []
+        self._in_tr = False
+        self._cur_row = []
+        self._in_cell = False
+        self._cur_cell = []
+        self._skip_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        t = tag.lower()
+        if t in ("script", "style"):
+            self._skip_depth += 1
+            return
+        if t == "table":
+            self._in_table += 1
+            if self._in_table == 1:
+                self._cur_table = []
+        elif t == "tr" and self._in_table >= 1:
+            self._in_tr = True
+            self._cur_row = []
+        elif t in ("td", "th") and self._in_tr:
+            self._in_cell = True
+            self._cur_cell = []
+        elif t == "br" and self._in_cell:
+            self._cur_cell.append(" ")
+
+    def handle_endtag(self, tag):
+        t = tag.lower()
+        if t in ("script", "style"):
+            if self._skip_depth > 0:
+                self._skip_depth -= 1
+            return
+        if t in ("td", "th") and self._in_cell:
+            txt = " ".join("".join(self._cur_cell).split())
+            self._cur_row.append(txt)
+            self._in_cell = False
+            self._cur_cell = []
+        elif t == "tr" and self._in_tr:
+            if any(c.strip() for c in self._cur_row):
+                self._cur_table.append(self._cur_row)
+            self._in_tr = False
+            self._cur_row = []
+        elif t == "table" and self._in_table >= 1:
+            if self._in_table == 1 and self._cur_table:
+                self.tables.append(self._cur_table)
+                self._cur_table = []
+            self._in_table -= 1
+
+    def handle_data(self, data):
+        if self._skip_depth == 0 and self._in_cell:
+            self._cur_cell.append(data)
+
+
 def fetch_html(url: str) -> str:
-    # Cách 1: urllib kèm header trình duyệt đầy đủ
     try:
         req = urllib.request.Request(
             url,
             headers={
                 "User-Agent": UA,
                 "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-                "Accept-Language": "vi-VN,vi;q=0.9,en-US;q=0.8,en;q=0.7",
+                "Accept-Language": "vi-VN,vi;q=0.9,en-US;q=0.8",
                 "Referer": "https://thegioimoicau.com/",
             },
         )
         with urllib.request.urlopen(req, timeout=25) as resp:
             html = resp.read().decode("utf-8", errors="ignore")
             if len(html) > 500:
-                print(f"[FETCH urllib] {url} -> {resp.status} ({len(html)} bytes)")
+                print(f"[FETCH] {url} -> {resp.status} ({len(html)} bytes)")
                 return html
     except Exception as exc:
         print(f"[WARN urllib] {url}: {exc}")
 
-    # Cách 2: Dự phòng bằng curl (vượt tường lửa TLS cơ bản tốt hơn)
     try:
         res = subprocess.run(
-            [
-                "curl", "-sSL", "--max-time", "25",
-                "-A", UA,
-                "-H", "Accept-Language: vi-VN,vi;q=0.9",
-                "-H", "Referer: https://thegioimoicau.com/",
-                url,
-            ],
+            ["curl", "-sSL", "--max-time", "25", "-A", UA, url],
             capture_output=True,
             text=True,
             check=False,
@@ -103,17 +155,109 @@ def fetch_html(url: str) -> str:
         return ""
 
 
-def clean_html_to_text(html: str) -> str:
-    html = re.sub(r"(?is)<script.*?>.*?</script>", " ", html)
-    html = re.sub(r"(?is)<style.*?>.*?</style>", " ", html)
-    html = re.sub(r"(?i)</(tr|div|p|li|h[1-6]|br)>", "\n", html)
-    html = re.sub(r"(?i)</(td|th|span)>", " | ", html)
-    text = re.sub(r"<[^>]+>", " ", html)
-    text = text.replace("&nbsp;", " ")
-    text = re.sub(r"(\d),(\d)", r"\1.\2", text)
-    text = re.sub(r"[ \t]+", " ", text)
-    text = re.sub(r"\n{2,}", "\n", text)
-    return text
+def normalize_num(s: str) -> str:
+    return re.sub(r"(\d),(\d)", r"\1.\2", s.replace("\r", " "))
+
+
+def resolve_year(month: int, explicit_year, now_vn: datetime) -> int:
+    if explicit_year:
+        y = int(explicit_year)
+        return y if y >= 100 else 2000 + y
+    y = now_vn.year
+    if now_vn.month == 12 and month == 1:
+        y += 1
+    elif now_vn.month == 1 and month == 12:
+        y -= 1
+    return y
+
+
+def find_date_in_text(text: str, now_vn: datetime):
+    # YYYY-MM-DD
+    m = re.search(r"\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b", text)
+    if m:
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if 1 <= d <= 31 and 1 <= mo <= 12:
+            return f"{y:04d}-{mo:02d}-{d:02d}"
+
+    # DD/MM/YYYY hoặc DD-MM-YYYY hoặc DD.MM.YYYY hoặc DD/MM
+    m = re.search(r"\b(\d{1,2})[/.-](\d{1,2})(?:[/.-](\d{2,4}))?\b", text)
+    if m:
+        d, mo, y_raw = int(m.group(1)), int(m.group(2)), m.group(3)
+        if 1 <= d <= 31 and 1 <= mo <= 12:
+            y = resolve_year(mo, y_raw, now_vn)
+            return f"{y:04d}-{mo:02d}-{d:02d}"
+
+    # Ngày DD tháng MM
+    m = re.search(
+        r"ngày\s+(\d{1,2})\s+tháng\s+(\d{1,2})(?:\s+năm\s+(\d{4}))?",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if m:
+        d, mo, y_raw = int(m.group(1)), int(m.group(2)), m.group(3)
+        if 1 <= d <= 31 and 1 <= mo <= 12:
+            y = resolve_year(mo, y_raw, now_vn)
+            return f"{y:04d}-{mo:02d}-{d:02d}"
+    return None
+
+
+def parse_times(text: str) -> list:
+    times = []
+    for m in re.finditer(
+        r"\b([0-2]?\d)\s*[:hg]\s*([0-5]\d)(?:\s*(AM|PM|SA|CH))?\b",
+        text,
+        flags=re.IGNORECASE,
+    ):
+        hh, mm = int(m.group(1)), int(m.group(2))
+        ampm = (m.group(3) or "").upper()
+        if ampm in ("PM", "CH") and 1 <= hh <= 11:
+            hh += 12
+        elif ampm in ("AM", "SA") and hh == 12:
+            hh = 0
+        if 0 <= hh <= 23:
+            times.append(f"{hh:02d}:{mm:02d}")
+    return times
+
+
+def parse_heights(text: str, is_cm_table: bool = False) -> list:
+    s = normalize_num(text)
+    # Xóa ngày và giờ trước để tránh bắt nhầm số
+    s = re.sub(r"\b20\d{2}[-/]\d{1,2}[-/]\d{1,2}\b", " ", s)
+    s = re.sub(r"\b\d{1,2}[/.-]\d{1,2}(?:[/.-]\d{2,4})?\b", " ", s)
+    s = re.sub(r"\b[0-2]?\d\s*[:hg]\s*[0-5]\d(?:\s*(?:AM|PM|SA|CH))?\b", " ", s, flags=re.I)
+
+    heights = []
+    # Ưu tiên số có đơn vị m
+    for m in re.finditer(r"(-?\d(?:\.\d{1,2})?)\s*m\b", s, flags=re.IGNORECASE):
+        v = round(float(m.group(1)), 2)
+        if -0.5 <= v <= 6.5:
+            heights.append(v)
+    if heights:
+        return heights
+
+    # Số có đơn vị cm
+    for m in re.finditer(r"(-?\d{2,3}(?:\.\d+)?)\s*cm\b", s, flags=re.IGNORECASE):
+        v = round(float(m.group(1)) / 100.0, 2)
+        if -0.5 <= v <= 6.5:
+            heights.append(v)
+    if heights:
+        return heights
+
+    # Số thập phân không ghi đơn vị (VD: 3.85, 2.18)
+    for m in re.finditer(r"(?<![\d.])(-?[0-5]\.\d{1,2})(?![\d.])", s):
+        v = round(float(m.group(1)), 2)
+        if -0.5 <= v <= 6.5:
+            heights.append(v)
+    if heights:
+        return heights
+
+    # Số nguyên 3 chữ số nếu bảng dùng cm (VD: 385, 218)
+    if is_cm_table:
+        for m in re.finditer(r"\b(\d{2,3})\b", s):
+            v = round(int(m.group(1)) / 100.0, 2)
+            if 0.3 <= v <= 6.0:
+                heights.append(v)
+    return heights
 
 
 def classify_extrema(points: list) -> list:
@@ -123,20 +267,17 @@ def classify_extrema(points: list) -> list:
     for p in points:
         seen[p["t"]] = p
     ordered = sorted(seen.values(), key=lambda x: x["t"])
-
     n = len(ordered)
     if n == 1:
         ordered[0]["type"] = "high" if ordered[0]["h"] >= 2.5 else "low"
         return ordered
-
     for i, item in enumerate(ordered):
         if i == 0:
             item["type"] = "high" if item["h"] > ordered[1]["h"] else "low"
         elif i == n - 1:
             item["type"] = "high" if item["h"] > ordered[n - 2]["h"] else "low"
         else:
-            prev_h = ordered[i - 1]["h"]
-            next_h = ordered[i + 1]["h"]
+            prev_h, next_h = ordered[i - 1]["h"], ordered[i + 1]["h"]
             if item["h"] >= prev_h and item["h"] >= next_h:
                 item["type"] = "high"
             elif item["h"] <= prev_h and item["h"] <= next_h:
@@ -146,154 +287,64 @@ def classify_extrema(points: list) -> list:
     return ordered
 
 
-def extract_pairs(block: str) -> list:
-    # Giới hạn tối đa 1500 ký tự cho mỗi khối ngày để tránh dính sang phần khác
-    chunk = block[:1500]
-    no_next_time = r"(?:(?![0-2]?\d[:h][0-5]\d)[\s\S]){0,65}?"
+def parse_from_tables(html: str, now_vn: datetime) -> tuple:
+    parser = TableExtractor()
+    parser.feed(html)
+    day_points = {}
 
-    # 1) Giờ -> Mực nước (đơn vị m)
-    raw = re.findall(
-        rf"\b([0-2]?\d)[:h]([0-5]\d)\b{no_next_time}(\d(?:\.\d{{1,2}})?)\s*m\b",
-        chunk,
-        flags=re.IGNORECASE,
-    )
-    pts = []
-    for hh, mm, h_str in raw:
-        h_val = round(float(h_str), 2)
-        if 0 <= int(hh) <= 23 and 0.0 <= h_val <= 6.0:
-            pts.append({"t": f"{int(hh):02d}:{int(mm):02d}", "h": h_val})
+    for tbl in parser.tables:
+        header_text = " ".join(tbl[0]).lower() if tbl else ""
+        is_cm = "cm" in header_text
+        current_date = None
 
-    # 2) Dự phòng: Giờ -> Mực nước (đơn vị cm)
-    if len(pts) < 2:
-        raw_cm = re.findall(
-            rf"\b([0-2]?\d)[:h]([0-5]\d)\b{no_next_time}(\d{{2,3}})\s*cm\b",
-            chunk,
-            flags=re.IGNORECASE,
-        )
-        for hh, mm, cm_str in raw_cm:
-            h_val = round(int(cm_str) / 100.0, 2)
-            if 0 <= int(hh) <= 23 and 0.0 <= h_val <= 6.0:
-                pts.append({"t": f"{int(hh):02d}:{int(mm):02d}", "h": h_val})
+        for row in tbl:
+            row_joined = " | ".join(row)
+            found_date = None
+            for cell in row[:2]:
+                found_date = find_date_in_text(cell, now_vn)
+                if found_date:
+                    break
+            if not found_date:
+                found_date = find_date_in_text(row_joined, now_vn)
+            if found_date:
+                current_date = found_date
+            if not current_date:
+                continue
 
-    # 3) Dự phòng: Mực nước (m) đứng trước Giờ
-    if len(pts) < 2:
-        raw_rev = re.findall(
-            r"\b(\d(?:\.\d{1,2})?)\s*m\b(?:(?!\d(?:\.\d{1,2})?\s*m)[\s\S]){0,65}?\b([0-2]?\d)[:h]([0-5]\d)\b",
-            chunk,
-            flags=re.IGNORECASE,
-        )
-        for h_str, hh, mm in raw_rev:
-            h_val = round(float(h_str), 2)
-            if 0 <= int(hh) <= 23 and 0.0 <= h_val <= 6.0:
-                pts.append({"t": f"{int(hh):02d}:{int(mm):02d}", "h": h_val})
+            pts = []
+            # Cách A: Từng ô tự chứa cả giờ lẫn mực nước
+            for cell in row:
+                ct = parse_times(cell)
+                ch = parse_heights(cell, is_cm)
+                if ct and ch and len(ct) == len(ch):
+                    for t_val, h_val in zip(ct, ch):
+                        pts.append({"t": t_val, "h": h_val})
 
-    # 4) Dự phòng: Giờ -> Số thập phân (không ghi chữ m)
-    if len(pts) < 2:
-        raw_num = re.findall(
-            rf"\b([0-2]?\d)[:h]([0-5]\d)\b{no_next_time}\b([0-5]\.\d{{1,2}})\b",
-            chunk,
-            flags=re.IGNORECASE,
-        )
-        for hh, mm, h_str in raw_num:
-            h_val = round(float(h_str), 2)
-            if 0 <= int(hh) <= 23 and 0.0 <= h_val <= 6.0:
-                pts.append({"t": f"{int(hh):02d}:{int(mm):02d}", "h": h_val})
+            # Cách B: Ô giờ và ô mực nước nằm tách nhau trong cùng dòng
+            if not pts:
+                all_t = []
+                all_h = []
+                for cell in row:
+                    all_t.extend(parse_times(cell))
+                    all_h.extend(parse_heights(cell, is_cm))
+                if all_t and all_h:
+                    for t_val, h_val in zip(all_t, all_h):
+                        pts.append({"t": t_val, "h": h_val})
 
-    return pts
+            if pts:
+                day_points.setdefault(current_date, []).extend(pts)
 
-
-def resolve_year(day: int, month: int, explicit_year, now_vn: datetime) -> int:
-    if explicit_year:
-        return int(explicit_year)
-    year = now_vn.year
-    if now_vn.month == 12 and month == 1:
-        year += 1
-    elif now_vn.month == 1 and month == 12:
-        year -= 1
-    return year
-
-
-def parse_days_from_html(html: str, now_vn: datetime) -> dict:
-    text = clean_html_to_text(html)
-    date_pattern = re.compile(
-        r"(?:\b(\d{1,2})[/-](\d{1,2})(?:[/-](\d{4}))?\b)"
-        r"|(?:ngày\s+(\d{1,2})\s+tháng\s+(\d{1,2})(?:\s+năm\s+(\d{4}))?)",
-        flags=re.IGNORECASE,
-    )
-    matches = list(date_pattern.finditer(text))
-    print(f"[PARSE] Tìm thấy {len(matches)} mốc ngày tiềm năng")
-    parsed = {}
-
-    for idx, m in enumerate(matches):
-        day = int(m.group(1) or m.group(4))
-        month = int(m.group(2) or m.group(5))
-        explicit_year = m.group(3) or m.group(6)
-
-        if not (1 <= day <= 31 and 1 <= month <= 12):
-            continue
-
-        year = resolve_year(day, month, explicit_year, now_vn)
-        start = m.end()
-        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
-        block = text[start:end]
-
-        pts = extract_pairs(block)
+    result = {}
+    for iso_date, pts in day_points.items():
         if len(pts) >= 2:
-            iso_date = f"{year:04d}-{month:02d}-{day:02d}"
-            parsed[iso_date] = classify_extrema(pts)
-
-    if not parsed:
-        # In đoạn mẫu ra log Actions để biết ngay HTML đang trả về gì
-        sample = text[:500].replace("\n", " // ")
-        print(f"[DEBUG TEXT SAMPLE] {sample}")
-
-    return parsed
+            result[iso_date] = classify_extrema(pts)
+    return result, parser.tables
 
 
-def load_existing() -> dict:
-    if os.path.exists(OUTPUT_FILE):
-        try:
-            with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except Exception:
-            return {}
-    return {}
-
-
-def main():
-    now_vn = datetime.now(VN_TZ)
-    existing = load_existing()
-    merged_days = dict(existing.get("days", {}))
-
-    fetched_count = 0
-    for url in URLS:
-        html = fetch_html(url)
-        if not html:
-            continue
-        new_days = parse_days_from_html(html, now_vn)
-        for k, v in new_days.items():
-            merged_days[k] = v
-            fetched_count += 1
-
-    min_date = (now_vn - timedelta(days=3)).strftime("%Y-%m-%d")
-    pruned_days = {k: v for k, v in sorted(merged_days.items()) if k >= min_date}
-
-    payload = {
-        "engine_version": "v7.1.2",
-        "source": "thegioimoicau.com/dia-danh/sai-gon",
-        "updated_at": now_vn.strftime("%Y-%m-%d %H:%M:%S +07:00"),
-        "stations": STATIONS_V712,
-        "days": pruned_days,
-    }
-
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-
-    print(
-        f"[OK] Đồng bộ {fetched_count} ngày mới • Tổng {len(pruned_days)} ngày trong {OUTPUT_FILE}"
-    )
-
-
-if __name__ == "__main__":
-    main()
+def parse_from_blocks(html: str, now_vn: datetime) -> dict:
+    clean = re.sub(r"(?is)<script.*?>.*?</script>", " ", html)
+    clean = re.sub(r"(?is)<style.*?>.*?</style>", " ", clean)
+    clean = re.sub(r"(?i)</(tr|div|p|li|h[1-6]|br|td|th)>", "\n", clean)
+    clean = re.sub(r"<[^>]+>", " ", clean)
+    clean = normalize_num(clean.replace("&nbsp;", " "))
     
