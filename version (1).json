@@ -1,7 +1,0 @@
-{
-  "versionName": "2.2.0",
-  "versionCode": 220,
-  "url": "https://raw.githubusercontent.com/tranthanhduy27042002-glitch/lich.thuy.trieu/main/ota/index.html",
-  "sha256": "150374e20f8beb37c3b84bb03c50faeed0fd522b737dab8c4cbd9aac8080d5eb",
-  "notes": "Bản v7.2.0 (v2.2.0): Nâng cấp giao diện biểu đồ tương tác 24 giờ / 72 giờ hỗ trợ phóng to thu nhỏ (1.0x–4.0x), kéo ngang, mốc BĐ I/II/III, nhãn NL/NR trực tiếp trên đường cong và bảng từng giờ có tốc độ diễn biến cm/giờ."
-}
