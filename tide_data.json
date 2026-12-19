@@ -1,0 +1,44 @@
+{
+  "engine_version": "v7.1.2",
+  "source": "thegioimoicau.com/dia-danh/sai-gon",
+  "updated_at": "2026-12-19 13:25:23 +07:00",
+  "stations": {
+    "saigon": {
+      "name": "Sài Gòn",
+      "offsetMin": -12,
+      "offsetCm": 0,
+      "peakOffsetMin": 0,
+      "troughOffsetMin": 0
+    },
+    "dongnai": {
+      "name": "Đồng Nai",
+      "offsetMin": 23,
+      "offsetCm": -6,
+      "peakOffsetMin": 0,
+      "troughOffsetMin": 0
+    },
+    "hiepphuoc": {
+      "name": "Hiệp Phước",
+      "offsetMin": -11,
+      "offsetCm": 6,
+      "asymmetry": true,
+      "peakOffsetMin": -8,
+      "troughOffsetMin": 8
+    },
+    "thienglieng": {
+      "name": "Thiềng Liềng",
+      "offsetMin": -141,
+      "offsetCm": 14,
+      "peakOffsetMin": 0,
+      "troughOffsetMin": 0
+    },
+    "cangio": {
+      "name": "Cần Giờ",
+      "offsetMin": -147,
+      "offsetCm": 16,
+      "peakOffsetMin": 0,
+      "troughOffsetMin": 0
+    }
+  },
+  "days": {}
+}
