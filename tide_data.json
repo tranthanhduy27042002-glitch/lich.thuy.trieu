@@ -1,5 +1,5 @@
 {
-  "engine_version": "v7.1.2",
+  "engine_version": "v8.0.0",
   "format": "hourly_24",
   "source": "thegioimoicau.com/dia-danh/sai-gon",
   "updated_at": "2027-01-02 00:34:46 +07:00",
@@ -8,13 +8,15 @@
       "name": "Sài Gòn",
       "offsetMin": -12,
       "offsetCm": 0,
+      "amp": 1.0,
       "peakOffsetMin": 0,
       "troughOffsetMin": 0
     },
     "dongnai": {
       "name": "Đồng Nai",
-      "offsetMin": 23,
+      "offsetMin": 14,
       "offsetCm": -6,
+      "amp": 1.0,
       "peakOffsetMin": 0,
       "troughOffsetMin": 0
     },
@@ -22,14 +24,28 @@
       "name": "Hiệp Phước",
       "offsetMin": -11,
       "offsetCm": 6,
+      "amp": 1.0,
       "asymmetry": true,
-      "peakOffsetMin": -8,
-      "troughOffsetMin": 8
+      "asymBiasMin": 1.5,
+      "asymScaleMin": -5.26,
+      "asymMidM": 2.5,
+      "asymWidthM": 1.1,
+      "peakOffsetMin": -3,
+      "troughOffsetMin": 6
+    },
+    "tdm": {
+      "name": "Thủ Dầu Một",
+      "offsetMin": 78,
+      "offsetCm": -10,
+      "amp": 1.0,
+      "peakOffsetMin": 0,
+      "troughOffsetMin": 0
     },
     "thienglieng": {
       "name": "Thiềng Liềng",
       "offsetMin": -141,
       "offsetCm": 14,
+      "amp": 1.0,
       "peakOffsetMin": 0,
       "troughOffsetMin": 0
     },
@@ -37,6 +53,7 @@
       "name": "Cần Giờ",
       "offsetMin": -147,
       "offsetCm": 16,
+      "amp": 1.0,
       "peakOffsetMin": 0,
       "troughOffsetMin": 0
     }

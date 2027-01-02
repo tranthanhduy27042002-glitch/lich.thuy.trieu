@@ -6,12 +6,13 @@ OUTPUT_FILE = "tide_data.json"
 URLS = [f"https://thegioimoicau.com/dia-danh/sai-gon/trang-{i}" for i in range(1, 5)]
 UA = "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 Chrome/124.0.0.0 Mobile Safari/537.36"
 
-STATIONS_V712 = {
-    "saigon": {"name": "Sài Gòn", "offsetMin": -12, "offsetCm": 0, "peakOffsetMin": 0, "troughOffsetMin": 0},
-    "dongnai": {"name": "Đồng Nai", "offsetMin": 23, "offsetCm": -6, "peakOffsetMin": 0, "troughOffsetMin": 0},
-    "hiepphuoc": {"name": "Hiệp Phước", "offsetMin": -11, "offsetCm": 6, "asymmetry": True, "peakOffsetMin": -8, "troughOffsetMin": 8},
-    "thienglieng": {"name": "Thiềng Liềng", "offsetMin": -141, "offsetCm": 14, "peakOffsetMin": 0, "troughOffsetMin": 0},
-    "cangio": {"name": "Cần Giờ", "offsetMin": -147, "offsetCm": 16, "peakOffsetMin": 0, "troughOffsetMin": 0},
+STATIONS_V800 = {
+    "saigon": {"name": "Sài Gòn", "offsetMin": -12, "offsetCm": 0, "amp": 1.0, "peakOffsetMin": 0, "troughOffsetMin": 0},
+    "dongnai": {"name": "Đồng Nai", "offsetMin": 14, "offsetCm": -6, "amp": 1.0, "peakOffsetMin": 0, "troughOffsetMin": 0},
+    "hiepphuoc": {"name": "Hiệp Phước", "offsetMin": -11, "offsetCm": 6, "amp": 1.0, "asymmetry": True, "asymBiasMin": 1.5, "asymScaleMin": -5.26, "asymMidM": 2.5, "asymWidthM": 1.1, "peakOffsetMin": -3, "troughOffsetMin": 6},
+    "tdm": {"name": "Thủ Dầu Một", "offsetMin": 78, "offsetCm": -10, "amp": 1.0, "peakOffsetMin": 0, "troughOffsetMin": 0},
+    "thienglieng": {"name": "Thiềng Liềng", "offsetMin": -141, "offsetCm": 14, "amp": 1.0, "peakOffsetMin": 0, "troughOffsetMin": 0},
+    "cangio": {"name": "Cần Giờ", "offsetMin": -147, "offsetCm": 16, "amp": 1.0, "peakOffsetMin": 0, "troughOffsetMin": 0},
 }
 
 def fetch(url):
@@ -54,13 +55,23 @@ def main():
         found = parse_hourly(fetch(url))
         print(f"[PARSE] trang-{i+1}: {len(found)} ngày", flush=True)
         merged.update(found); added += len(found)
-    min_d = (now - timedelta(days=3)).strftime("%Y-%m-%d")
+    min_d = (now - timedelta(days=5)).strftime("%Y-%m-%d")
     pruned = {k: v for k, v in sorted(merged.items()) if k >= min_d}
-    payload = {"engine_version": "v7.1.2", "format": "hourly_24", "source": "thegioimoicau.com/dia-danh/sai-gon", "updated_at": now.strftime("%Y-%m-%d %H:%M:%S +07:00"), "stations": STATIONS_V712, "days": pruned}
+    if not pruned and merged:
+        pruned = dict(sorted(merged.items()))
+    payload = {
+        "engine_version": "v8.0.0",
+        "format": "hourly_24",
+        "source": "thegioimoicau.com/dia-danh/sai-gon",
+        "updated_at": now.strftime("%Y-%m-%d %H:%M:%S +07:00"),
+        "stations": STATIONS_V800,
+        "days": pruned,
+    }
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
     print(f"[OK] Đồng bộ {added} ngày • Tổng {len(pruned)} ngày trong {OUTPUT_FILE}", flush=True)
 
 if __name__ == "__main__":
     main()
+
     

@@ -1,4 +1,4 @@
-name: Sync Tide Data v7.1.2
+name: Sync Tide Data v8.0.0
 
 on:
   schedule:
@@ -14,12 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
       - name: Fetch & generate tide_data.json
         run: python scripts/sync_tide.py
@@ -32,7 +32,8 @@ jobs:
           if git diff --staged --quiet; then
             echo "Không có thay đổi mới."
           else
-            git commit -m "chore: sync tide_data.json (v7.1.2)"
+            git commit -m "chore: sync tide_data.json (v8.0.0)"
             git push
           fi
+
           

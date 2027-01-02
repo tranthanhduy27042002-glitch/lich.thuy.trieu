@@ -1,7 +1,7 @@
 {
-  "versionName": "2.2.0",
-  "versionCode": 220,
+  "versionName": "3.0.0",
+  "versionCode": 300,
   "url": "https://raw.githubusercontent.com/tranthanhduy27042002-glitch/lich.thuy.trieu/main/ota/index.html",
-  "sha256": "150374e20f8beb37c3b84bb03c50faeed0fd522b737dab8c4cbd9aac8080d5eb",
-  "notes": "Bản v7.2.0 (v2.2.0): Nâng cấp giao diện biểu đồ tương tác 24 giờ / 72 giờ hỗ trợ phóng to thu nhỏ (1.0x–4.0x), kéo ngang, mốc BĐ I/II/III, nhãn NL/NR trực tiếp trên đường cong và bảng từng giờ có tốc độ diễn biến cm/giờ."
+  "sha256": "b89a31d629c0c481f474c7329c64c1559251a1c803a1a96458da73e5553aa9b1",
+  "notes": "Bản v8.0.0 (v3.0.0): Mở rộng 29 trạm (6 trạm thực đo + 23 trạm ĐNB & ĐBSCL tham chiếu Triều Cửu Long), khôi phục thuật ngữ Nước Lớn/Nước Ròng, sửa lịch nhiều tháng chuẩn UTC+7, đồng bộ dự phòng tide_data.json, so sánh tuyến sông, hệ mốc linh hoạt, tự kiểm tra OTA + nút khôi phục, thông báo lịch triều & Widget màn hình chính 4x2."
 }
