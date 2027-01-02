@@ -221,7 +221,7 @@ body.light .r-pill.active{color:#ffffff}
 .st-main{flex:1;min-width:0;border:none;background:transparent;color:inherit;text-align:left;cursor:pointer;padding:0}
 .st-name{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-meta{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.star-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:15px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.star-btn{min-width:46px;height:34px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:12.5px;font-weight:800;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:3px;font-variant-numeric:tabular-nums}
 .star-btn.pinned{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
 
 .seg-row{display:flex;gap:6px}
@@ -323,9 +323,9 @@ body.light .bottom-nav{background:rgba(255,255,255,0.97)}
 
     <div class="card">
       <div class="chart-top">
-        <div>
+        <div style="min-width:0;display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden">
           <span class="card-title">Biểu đồ</span>
-          <span id="chartDayTag" class="card-sub" style="margin-left:6px">24 giờ</span>
+          <span id="chartDayTag" class="card-sub" style="overflow:hidden;text-overflow:ellipsis">24h</span>
         </div>
         <div class="chart-tools">
           <div class="seg-mini">
@@ -493,10 +493,10 @@ body.light .bottom-nav{background:rgba(255,255,255,0.97)}
     <div class="card">
       <div class="card-head">
         <div class="card-title">Phiên bản &amp; Cập nhật OTA</div>
-        <div id="otaBadge" class="card-sub">v3.1.1</div>
+        <div id="otaBadge" class="card-sub">v3.1.2</div>
       </div>
       <div class="ver-row">
-        <div class="ver-box"><div class="ver-lbl">Hiện tại</div><div id="curVerText" class="ver-val hi">v3.1.1 (311)</div></div>
+        <div class="ver-box"><div class="ver-lbl">Hiện tại</div><div id="curVerText" class="ver-val hi">v3.1.2 (312)</div></div>
         <div class="ver-box"><div class="ver-lbl">Mới nhất</div><div id="latestVerText" class="ver-val">Chưa kiểm tra</div></div>
       </div>
       <button id="btnCheckUpdate" class="btn-primary" type="button"><span id="checkVerIcon">🔍</span> Kiểm tra cập nhật</button>
@@ -534,8 +534,8 @@ body.light .bottom-nav{background:rgba(255,255,255,0.97)}
 (function () {
 "use strict";
 const STORAGE_CFG = "sg_tide_tgmc_v6_cfg";
-const APP_VER_NAME = "3.1.1";
-const APP_VER_CODE = 311;
+const APP_VER_NAME = "3.1.2";
+const APP_VER_CODE = 312;
 const DEFAULT_REPO = "tranthanhduy27042002-glitch/lich.thuy.trieu";
 const VN_MS = 7 * 3600000;
 const D2R = Math.PI / 180;
@@ -690,7 +690,7 @@ function cArg(name, a) {
   }
   return 0;
 }
-function evalStationMin(st, iso, minOfDay, opts) {
+function evalStationExact(st, iso, minOfDay, opts) {
   const oMin = opts && opts.min ? opts.min : 0;
   const oCm = opts && opts.cm ? opts.cm : 0;
   const datum = (opts && opts.datum) || "chart";
@@ -703,11 +703,14 @@ function evalStationMin(st, iso, minOfDay, opts) {
   }
   v += oCm / 100;
   if (datum === "hondau" && st.off > 0) v -= st.off;
-  return datum === "hondau" ? (Math.round(v * 1000) / 1000) : Math.max(0, Math.round(v * 1000) / 1000);
+  return datum === "hondau" ? v : Math.max(0, v);
+}
+function evalStationMin(st, iso, minOfDay, opts) {
+  return Math.round(evalStationExact(st, iso, minOfDay, opts) * 1000) / 1000;
 }
 function evalStationRate(st, iso, minOfDay, opts) {
-  const a = evalStationMin(st, iso, minOfDay - 5, opts);
-  const b = evalStationMin(st, iso, minOfDay + 5, opts);
+  const a = evalStationExact(st, iso, minOfDay - 5, opts);
+  const b = evalStationExact(st, iso, minOfDay + 5, opts);
   return Math.round((b - a) * 600 * 10) / 10; // cm/hour
 }
 function getTrendInfo(rateCmH) {
@@ -725,27 +728,41 @@ function findDayExtremes(st, iso, opts) {
   const datum = (opts && opts.datum) || "chart";
   const key = st.id + "|" + iso + "|" + oMin + "|" + oCm + "|" + datum;
   if (_exCache[key]) return _exCache[key];
-  const out = [];
-  let a = evalStationMin(st, iso, -10, opts);
-  let o = evalStationMin(st, iso, 0, opts);
-  for (let m = 0; m < 1440; m += 10) {
-    const s = evalStationMin(st, iso, m + 10, opts);
-    const isHi = o >= a && o > s, isLo = o <= a && o < s;
-    if (isHi || isLo) {
-      let bestM = m, bestV = o;
-      for (let r = m - 10; r <= m + 10; r++) {
-        const v = evalStationMin(st, iso, r, opts);
-        if (isHi ? v > bestV : v < bestV) { bestV = v; bestM = r; }
-      }
-      if (bestM >= 0 && bestM < 1440) {
-        const last = out[out.length - 1];
-        const type = isHi ? "high" : "low";
-        if (!last || (bestM - last.m >= 120 && last.type !== type)) {
-          out.push({ type: type, m: bestM, h: bestM / 60, v: Math.round(bestV * 100) / 100 });
-        }
+  // 1-minute exact scan across [-5..1445] so peaks/troughs at 23:50-00:05 are NEVER dropped
+  const base = -5;
+  const len = 1451;
+  const vals = new Float64Array(len);
+  for (let i = 0; i < len; i++) vals[i] = evalStationExact(st, iso, base + i, opts);
+  const EPS = 1e-9;
+  const raw = [];
+  let i = 1;
+  while (i < len - 1) {
+    let j = i;
+    while (j + 1 < len - 1 && Math.abs(vals[j + 1] - vals[i]) <= EPS) j++;
+    const prev = vals[i - 1], cur = vals[i], next = vals[j + 1];
+    const midM = base + ((i + j) >> 1);
+    if (midM >= 0 && midM < 1440) {
+      if (cur > prev + EPS && cur > next + EPS) {
+        raw.push({ type: "high", m: midM, h: midM / 60, v: Math.round(cur * 100) / 100 });
+      } else if (cur < prev - EPS && cur < next - EPS) {
+        raw.push({ type: "low", m: midM, h: midM / 60, v: Math.round(cur * 100) / 100 });
       }
     }
-    a = o; o = s;
+    i = j + 1;
+  }
+  const out = [];
+  for (let k = 0; k < raw.length; k++) {
+    const cur = raw[k];
+    if (!out.length) {
+      out.push(cur);
+    } else {
+      const last = out[out.length - 1];
+      if (cur.type === last.type && (cur.m - last.m) < 180) {
+        if ((cur.type === "high" && cur.v > last.v) || (cur.type === "low" && cur.v < last.v)) out[out.length - 1] = cur;
+      } else if ((cur.m - last.m) >= 120) {
+        out.push(cur);
+      }
+    }
   }
   if (_exCacheSize > 200) clearExCache();
   _exCache[key] = out;
@@ -1169,8 +1186,8 @@ function syncChartUI() {
   $("btnRange24").classList.toggle("active", state.chartRange === 24);
   $("btnRange72").classList.toggle("active", state.chartRange === 72);
   $("chartDayTag").textContent = state.chartRange === 72
-    ? ("72 giờ · " + _cc.dayLabels[0] + "–" + _cc.dayLabels[_cc.dayLabels.length - 1])
-    : ("24 giờ · " + fmtDM(_cc.iso) + (state.chartZoom > 1.01 ? " · " + state.chartZoom.toFixed(1) + "x" : ""));
+    ? (_cc.dayLabels[0] + "–" + _cc.dayLabels[_cc.dayLabels.length - 1])
+    : (fmtDM(_cc.iso) + (state.chartZoom > 1.01 ? " · " + state.chartZoom.toFixed(1) + "x" : ""));
 }
 function centerChart(anchorH) {
   const visH = _cc.totalH / Math.max(1, state.chartZoom);
@@ -1389,14 +1406,17 @@ function renderStationsTab() {
 
   $("stationList").innerHTML = list.length ? list.map(function (st) {
     const isAct = st.id === state.cfg.stationId;
-    const isPin = chosen.indexOf(st.id) !== -1;
+    const slotIdx = chosen.indexOf(st.id);
+    const isPin = slotIdx !== -1;
     const lagTxt = st.lag === 0 ? "Chuẩn 0h" : ((st.lag > 0 ? "+" : "") + st.lag + "h so Vũng Tàu");
+    const showAlias = st.short !== st.name && st.name.indexOf("(") === -1 && st.name.indexOf(st.short) === -1;
+    const pinLbl = isPin ? ("★ " + (slotIdx + 1)) : "☆";
     return (
       '<div class="st-row' + (isAct ? " active" : "") + '">' +
       '<button class="st-main" data-pick="' + st.id + '" type="button">' +
-      '<div class="st-name">' + st.name + (st.short !== st.name ? ' (' + st.short + ')' : '') + '</div>' +
+      '<div class="st-name">' + st.name + (showAlias ? ' · ' + st.short : '') + '</div>' +
       '<div class="st-meta">' + st.river + ' · ' + lagTxt + '</div></button>' +
-      '<button class="star-btn' + (isPin ? " pinned" : "") + '" data-pin="' + st.id + '" type="button" aria-label="Ghim nhanh">' + (isPin ? "★" : "☆") + '</button></div>'
+      '<button class="star-btn' + (isPin ? " pinned" : "") + '" data-pin="' + st.id + '" type="button" aria-label="Ghim vị trí nhanh">' + pinLbl + '</button></div>'
     );
   }).join("") : '<div style="font-size:12px;color:var(--muted);padding:10px 0">Không tìm thấy trạm phù hợp.</div>';
 
@@ -1643,7 +1663,7 @@ function bindEvents() {
       } else {
         if (chosen.length >= 3) { showToast("Đã ghim đủ 3 trạm — bỏ ★ 1 trạm trước"); return; }
         chosen.push(id); state.cfg.quickStations = chosen;
-        saveCfg(); renderAll(); showToast("Đã ghim " + STATION_MAP[id].short + " ra Hôm nay");
+        saveCfg(); renderAll(); showToast("Đã ghim " + STATION_MAP[id].short + " vào vị trí " + chosen.length);
       }
       return;
     }

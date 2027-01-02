@@ -1,7 +1,7 @@
 {
-  "versionName": "3.1.1",
-  "versionCode": 311,
+  "versionName": "3.1.2",
+  "versionCode": 312,
   "url": "https://raw.githubusercontent.com/tranthanhduy27042002-glitch/lich.thuy.trieu/main/ota/index.html",
-  "sha256": "bdce2ef7d7d007098690940215fffdf33a802484304c24e35f694a7aebdda803",
-  "notes": "Bản v8.1.1 (v3.1.1): Thêm trạm Tân Thuận (Q.7, nội suy chuẩn tuyến Nhà Bè–Phú An) và Đồng Nai (Bến nước · Phú Thạnh 10.7259°N, 106.8412°E tính theo mô hình giao thoa vòng tròn 2 nhánh Đồng Nai – Ông Kèo), nâng tổng số lên 40 trạm."
+  "sha256": "289360b87ee9e5b7091cb836413c995526939ea3262110a0401b938ce65328c5",
+  "notes": "Bản v8.1.2 (v3.1.2): Sửa triệt để lỗi rơi mốc Đỉnh/Đáy sát nửa đêm (23:50–00:05) bằng bộ quét 1 phút chính xác, hiển thị số thứ tự ★ 1 / ★ 2 / ★ 3 khi ghim trạm và gọn tiêu đề biểu đồ."
 }
