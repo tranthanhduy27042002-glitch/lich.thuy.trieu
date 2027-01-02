@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#07121e">
+<meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,21 +13,21 @@
 <title>Thủy Triều Sông Sài Gòn</title>
 <style>
 :root{
-  --bg:#07121e;
-  --surface:#0f2034;
-  --surface-2:#162b44;
-  --line:rgba(148,197,255,0.14);
-  --text:#f3f8ff;
-  --muted:#9ab3cf;
+  --bg:#000000;
+  --surface:#070709;
+  --surface-2:#111115;
+  --line:rgba(255,255,255,0.11);
+  --text:#f8fafc;
+  --muted:#9aa3b2;
   --cyan:#38bdf8;
   --cyan-soft:rgba(56,189,248,0.14);
   --amber:#f59e0b;
   --amber-soft:rgba(245,158,11,0.14);
   --green:#22c55e;
   --red:#f87171;
-  --bar-track:rgba(148,197,255,0.14);
+  --bar-track:#18181f;
   --bar-fill:#38bdf8;
-  --card-shadow:0 2px 10px rgba(0,0,0,0.22);
+  --card-shadow:none;
   --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
   --nav-h:64px;
   --safe-top:env(safe-area-inset-top,0px);
@@ -52,7 +52,7 @@ body.light{
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
-.topbar{position:sticky;top:0;z-index:40;padding:calc(10px + var(--safe-top)) 14px 10px;background:#07121e;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.topbar{position:sticky;top:0;z-index:40;padding:calc(10px + var(--safe-top)) 14px 10px;background:#000000;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
 body.light .topbar{background:#ffffff;box-shadow:0 1px 8px rgba(15,45,85,0.05)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand-icon{width:34px;height:34px;border-radius:10px;overflow:hidden;flex-shrink:0}
@@ -127,10 +127,10 @@ body.light .q-btn.active{color:#ffffff}
 body.light .seg-mini button.active{color:#ffffff}
 .tool-btn{width:29px;height:27px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--text);font-size:13.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .tool-btn:disabled{opacity:0.35;pointer-events:none}
-.chart-wrap{position:relative;width:100%;height:242px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#09192c 0%,#0c233d 100%);touch-action:pan-y;border:1px solid var(--line)}
+.chart-wrap{position:relative;width:100%;height:242px;border-radius:14px;overflow:hidden;background:#000000;touch-action:pan-y;border:1px solid var(--line)}
 body.light .chart-wrap{background:linear-gradient(180deg,#f3f8ff 0%,#e6f1fc 100%)}
 #tideCanvas{width:100%;height:100%;display:block;touch-action:pan-y}
-.chart-reset-btn{position:absolute;right:8px;top:6px;z-index:5;border:1px solid var(--line);background:rgba(7,18,30,0.92);color:var(--cyan);border-radius:8px;padding:4px 9px;font-size:11px;font-weight:800;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 0.15s}
+.chart-reset-btn{position:absolute;right:8px;top:6px;z-index:5;border:1px solid var(--line);background:rgba(0,0,0,0.92);color:var(--cyan);border-radius:8px;padding:4px 9px;font-size:11px;font-weight:800;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 0.15s}
 body.light .chart-reset-btn{background:rgba(255,255,255,0.96)}
 .chart-reset-btn.show{opacity:1;pointer-events:auto}
 .chart-foot{margin-top:9px;font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -273,7 +273,7 @@ input[type="range"]{width:100%;accent-color:var(--cyan)}
 .dev-line{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:11px;padding-top:11px;border-top:1px solid var(--line)}
 
 /* Bottom Nav - Solid Opaque & Crisp Separation */
-.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;height:calc(var(--nav-h) + var(--safe-bottom));padding:0 8px var(--safe-bottom);background:#091523;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,0.35)}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;height:calc(var(--nav-h) + var(--safe-bottom));padding:0 8px var(--safe-bottom);background:#000000;border-top:1px solid var(--line);box-shadow:none}
 body.light .bottom-nav{background:#ffffff;border-top:1px solid rgba(15,45,85,0.11);box-shadow:0 -4px 16px rgba(15,45,85,0.07)}
 .nav-track{position:relative;max-width:540px;height:var(--nav-h);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);align-items:center}
 .nav-btn{position:relative;height:100%;border:none;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;font-size:11.5px;font-weight:700;cursor:pointer}
@@ -282,7 +282,7 @@ body.light .bottom-nav{background:#ffffff;border-top:1px solid rgba(15,45,85,0.1
 .nav-btn.active{color:var(--cyan);font-weight:800}
 .nav-dot{position:absolute;top:-2px;right:-3px;width:7px;height:7px;border-radius:50%;background:var(--red);display:none}
 .nav-dot.show{display:block}
-.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--safe-bottom) + 14px);transform:translateX(-50%) translateY(14px);background:#0f2640;color:#f0f6fc;border:1px solid var(--line);padding:9px 15px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:all 0.22s;z-index:60;max-width:90%;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--safe-bottom) + 14px);transform:translateX(-50%) translateY(14px);background:#121216;color:#f8fafc;border:1px solid rgba(255,255,255,0.16);padding:9px 15px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:all 0.22s;z-index:60;max-width:90%;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (max-width:360px){.level-big{font-size:33px}.next-time{font-size:19px}.hr-head,.hr-row{grid-template-columns:58px 52px 1fr 50px;gap:6px;padding-left:10px;padding-right:10px}}
 </style>
@@ -479,7 +479,7 @@ body.light .bottom-nav{background:#ffffff;border-top:1px solid rgba(15,45,85,0.1
         <div class="card-title">Giao diện</div>
       </div>
       <div class="seg-row" id="themeRow">
-        <button class="seg-btn active" data-theme="dark" type="button">🌙 Tối</button>
+        <button class="seg-btn active" data-theme="dark" type="button">🌙 Tối (AMOLED)</button>
         <button class="seg-btn" data-theme="light" type="button">☀️ Sáng</button>
       </div>
     </div>
@@ -514,10 +514,10 @@ body.light .bottom-nav{background:#ffffff;border-top:1px solid rgba(15,45,85,0.1
     <div class="card">
       <div class="card-head">
         <div class="card-title">Phiên bản &amp; Cập nhật OTA</div>
-        <div id="otaBadge" class="card-sub">v3.1.3</div>
+        <div id="otaBadge" class="card-sub">v3.1.4</div>
       </div>
       <div class="ver-row">
-        <div class="ver-box"><div class="ver-lbl">Hiện tại</div><div id="curVerText" class="ver-val hi">v3.1.3 (313)</div></div>
+        <div class="ver-box"><div class="ver-lbl">Hiện tại</div><div id="curVerText" class="ver-val hi">v3.1.4 (314)</div></div>
         <div class="ver-box"><div class="ver-lbl">Mới nhất</div><div id="latestVerText" class="ver-val">Chưa kiểm tra</div></div>
       </div>
       <button id="btnCheckUpdate" class="btn-primary" type="button"><span id="checkVerIcon">🔍</span> Kiểm tra cập nhật</button>
@@ -555,8 +555,8 @@ body.light .bottom-nav{background:#ffffff;border-top:1px solid rgba(15,45,85,0.1
 (function () {
 "use strict";
 const STORAGE_CFG = "sg_tide_tgmc_v6_cfg";
-const APP_VER_NAME = "3.1.3";
-const APP_VER_CODE = 313;
+const APP_VER_NAME = "3.1.4";
+const APP_VER_CODE = 314;
 const DEFAULT_REPO = "tranthanhduy27042002-glitch/lich.thuy.trieu";
 const VN_MS = 7 * 3600000;
 const D2R = Math.PI / 180;
@@ -1228,8 +1228,8 @@ function drawChartOverlay() {
   function xOf(h) { return padL + ((h - vS) / Math.max(0.5, visH)) * cw; }
   function yOf(v) { return padT + (1 - (v - _cc.yMin) / Math.max(0.5, _cc.yMax - _cc.yMin)) * ch; }
 
-  ctx.strokeStyle = isLight ? "rgba(15,45,85,0.09)" : "rgba(148,197,255,0.09)";
-  ctx.fillStyle = isLight ? "#4b6584" : "#7e9ab8";
+  ctx.strokeStyle = isLight ? "rgba(15,45,85,0.09)" : "rgba(255,255,255,0.08)";
+  ctx.fillStyle = isLight ? "#4b6584" : "#8e98a8";
   ctx.font = "10px sans-serif";
   ctx.lineWidth = 1;
   for (let i = 0; i <= 4; i++) {
@@ -1256,11 +1256,11 @@ function drawChartOverlay() {
     const x = xOf(hr);
     if (x < padL - 2 || x > W - padR + 2) continue;
     const isDay = hr > 0 && hr % 24 === 0;
-    ctx.strokeStyle = isDay ? "rgba(56,189,248,0.28)" : (isLight ? "rgba(15,45,85,0.06)" : "rgba(148,197,255,0.06)");
+    ctx.strokeStyle = isDay ? "rgba(56,189,248,0.28)" : (isLight ? "rgba(15,45,85,0.06)" : "rgba(255,255,255,0.05)");
     ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, H - padB); ctx.stroke();
     const dIdx = Math.floor(hr / 24), hMod = ((hr % 24) + 24) % 24;
     const lbl = (_cc.totalH > 24 && hMod === 0 && _cc.dayLabels[dIdx]) ? _cc.dayLabels[dIdx] : (pad2(hMod) + "h");
-    ctx.fillStyle = (_cc.totalH > 24 && hMod === 0) ? (isLight ? "#0284c7" : "#38bdf8") : (isLight ? "#526b88" : "#8aa4c2");
+    ctx.fillStyle = (_cc.totalH > 24 && hMod === 0) ? (isLight ? "#0284c7" : "#38bdf8") : (isLight ? "#526b88" : "#8e98a8");
     ctx.font = (_cc.totalH > 24 && hMod === 0) ? "700 10px sans-serif" : "600 10px sans-serif";
     const tw = ctx.measureText(lbl).width;
     ctx.fillText(lbl, Math.max(padL, Math.min(W - padR - tw, x - tw * 0.5)), H - 7);
@@ -1270,9 +1270,9 @@ function drawChartOverlay() {
   const sm = _cc.samples, i0 = Math.max(0, Math.floor(vS * 4) - 1), i1 = Math.min(sm.length - 1, Math.ceil(vE * 4) + 1);
   if (i1 > i0) {
     const grad = ctx.createLinearGradient(0, padT, 0, H - padB);
-    grad.addColorStop(0, isLight ? "rgba(217,119,6,0.20)" : "rgba(251,191,36,0.22)");
-    grad.addColorStop(0.55, isLight ? "rgba(2,132,199,0.14)" : "rgba(56,189,248,0.18)");
-    grad.addColorStop(1, "rgba(14,35,62,0.03)");
+    grad.addColorStop(0, isLight ? "rgba(217,119,6,0.20)" : "rgba(251,191,36,0.20)");
+    grad.addColorStop(0.55, isLight ? "rgba(2,132,199,0.14)" : "rgba(56,189,248,0.14)");
+    grad.addColorStop(1, isLight ? "rgba(2,132,199,0.02)" : "rgba(0,0,0,0.0)");
     ctx.beginPath(); ctx.moveTo(xOf(sm[i0].h), H - padB);
     for (let i = i0; i <= i1; i++) ctx.lineTo(xOf(sm[i].h), yOf(sm[i].v));
     ctx.lineTo(xOf(sm[i1].h), H - padB); ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
@@ -1288,7 +1288,7 @@ function drawChartOverlay() {
     if (e.h < vS - 0.1 || e.h > vE + 0.1) return;
     const x = xOf(e.h), y = yOf(e.v), isHi = e.type === "high";
     ctx.beginPath(); ctx.arc(x, y, 3.8, 0, Math.PI * 2);
-    ctx.fillStyle = isLight ? "#ffffff" : "#09192c"; ctx.fill();
+    ctx.fillStyle = isLight ? "#ffffff" : "#000000"; ctx.fill();
     ctx.strokeStyle = isLight ? "#d97706" : "#fbbf24"; ctx.lineWidth = 2; ctx.stroke();
     if (canPut(x, 36)) {
       placed.push(x);
@@ -1297,12 +1297,12 @@ function drawChartOverlay() {
       const vw = ctx.measureText(txt).width, lx = Math.max(padL + 2, Math.min(W - padR - vw - 2, x - vw * 0.5));
       const below = !isHi && y > padT + 40 && y < H - padB - 28;
       if (below) {
-        ctx.fillStyle = isLight ? "#0d1f33" : "#f0f6fc"; ctx.fillText(txt, lx, y + 15);
+        ctx.fillStyle = isLight ? "#0d1f33" : "#f8fafc"; ctx.fillText(txt, lx, y + 15);
         ctx.font = "800 9px sans-serif"; ctx.fillStyle = isLight ? "#0284c7" : "#38bdf8";
         ctx.fillText(tag, Math.max(padL + 2, Math.min(W - padR - 14, x - 6)), y + 25);
       } else {
         const by = Math.max(padT + 18, y - 9);
-        ctx.fillStyle = isLight ? "#0d1f33" : "#f0f6fc"; ctx.fillText(txt, lx, by);
+        ctx.fillStyle = isLight ? "#0d1f33" : "#f8fafc"; ctx.fillText(txt, lx, by);
         ctx.font = "800 9px sans-serif"; ctx.fillStyle = isHi ? (isLight ? "#dc2626" : "#f87171") : (isLight ? "#0284c7" : "#38bdf8");
         ctx.fillText(tag, Math.max(padL + 2, Math.min(W - padR - 14, x - 6)), by - 11);
       }
@@ -1341,7 +1341,7 @@ function drawChartOverlay() {
     const bw = ctx.measureText(tip).width + 14, bh = 23;
     const bx = Math.max(padL, Math.min(W - padR - bw, ax - bw * 0.5));
     const by = ay < 60 ? Math.min(H - padB - bh - 4, ay + 10) : Math.max(6, ay - bh - 10);
-    roundRect(ctx, bx, by, bw, bh, 7); ctx.fillStyle = "rgba(7,18,30,0.95)"; ctx.fill();
+    roundRect(ctx, bx, by, bw, bh, 7); ctx.fillStyle = "rgba(0,0,0,0.96)"; ctx.fill();
     ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.2; ctx.stroke();
     ctx.fillStyle = "#f8fafc"; ctx.fillText(tip, bx + 7, by + 15);
   }
@@ -1533,9 +1533,19 @@ function applyOta() {
   window.AndroidTideBridge.downloadAndApplyOtaAsync(u.repo, u.url, u.sha256, u.versionName, u.versionCode, id);
 }
 
+function applyTheme() {
+  const isLight = state.cfg.theme === "light";
+  document.body.classList.toggle("light", isLight);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", isLight ? "#ffffff" : "#000000");
+  if (window.AndroidTideBridge && typeof window.AndroidTideBridge.setSystemBarTheme === "function") {
+    try { window.AndroidTideBridge.setSystemBarTheme(isLight); } catch (e) {}
+  }
+}
+
 function renderSettings() {
   document.querySelectorAll("#themeRow .seg-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-theme") === state.cfg.theme); });
-  document.body.classList.toggle("light", state.cfg.theme === "light");
+  applyTheme();
   const caps = getNativeCaps(), meta = getVerMeta();
   $("otaBadge").textContent = "v" + meta.name + (meta.hasOta ? " · OTA" : "");
   $("curVerText").textContent = "v" + meta.name + " (" + meta.code + ")";
@@ -1565,7 +1575,7 @@ function renderTab(tab) {
 }
 function renderAll() {
   state.dirty.today = state.dirty.days = state.dirty.cal = state.dirty.settings = true;
-  document.body.classList.toggle("light", state.cfg.theme === "light");
+  applyTheme();
   if (_raf) return;
   _raf = requestAnimationFrame(function () { _raf = 0; renderTab(state.activeTab); });
 }

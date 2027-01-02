@@ -1,9 +1,9 @@
 {
-  "versionName": "3.1.3",
-  "versionCode": 313,
+  "versionName": "3.1.4",
+  "versionCode": 314,
   "minApkVersionCode": 200,
   "url": "https://raw.githubusercontent.com/tranthanhduy27042002-glitch/lich.thuy.trieu/main/ota/index.html",
-  "sha256": "c7727a4447480f1b969db506e1ffdb2b0f96302a45ee981523b08bacbb2b27f2",
-  "releasedAt": "2027-01-02T20:50:00+07:00",
-  "notes": "Tối ưu giao diện dễ đọc hơn: bảng Mực nước theo giờ thoáng rộng chuẩn Triều Cửu Long (có vạch chia từng dòng, tiêu đề cố định, thanh xanh đồng nhất, mũi tên ▲/▼ tốc độ), tăng độ tương phản Sáng/Tối và nền thanh điều hướng rõ nét."
+  "sha256": "934475e5197186f6fee1277b734860f9f942dea4152364127c648bfccb8fcbef",
+  "releasedAt": "2027-01-02T20:56:00+07:00",
+  "notes": "Chế độ Tối (AMOLED/OLED): nền đen thuần #000000 toàn diện (nền trang, thanh tiêu đề, biểu đồ, thanh điều hướng & thanh trạng thái hệ thống) giúp tối sâu, sắc nét và tiết kiệm pin tối đa trên màn AMOLED."
 }
