@@ -1,7 +1,7 @@
 {
-  "versionName": "3.1.0",
-  "versionCode": 310,
+  "versionName": "3.1.1",
+  "versionCode": 311,
   "url": "https://raw.githubusercontent.com/tranthanhduy27042002-glitch/lich.thuy.trieu/main/ota/index.html",
-  "sha256": "d3340ab5c7a4861c42c584a7c4f93a8c5b8aec812b5c3a0fbcf7901aa7b26618",
-  "notes": "Bản v8.1.0 (v3.1.0): Đồng bộ nguồn chính chuẩn Triều Cửu Long (mô hình điều hòa 12 sóng, 38 trạm, sai số 0 phút / 0,00m, chuẩn Số 0 Hải đồ & UTC+7) và thiết kế lại giao diện tối giản, thoáng mắt hơn."
+  "sha256": "bdce2ef7d7d007098690940215fffdf33a802484304c24e35f694a7aebdda803",
+  "notes": "Bản v8.1.1 (v3.1.1): Thêm trạm Tân Thuận (Q.7, nội suy chuẩn tuyến Nhà Bè–Phú An) và Đồng Nai (Bến nước · Phú Thạnh 10.7259°N, 106.8412°E tính theo mô hình giao thoa vòng tròn 2 nhánh Đồng Nai – Ông Kèo), nâng tổng số lên 40 trạm."
 }

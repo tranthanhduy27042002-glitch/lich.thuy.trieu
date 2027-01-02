@@ -1,15 +1,31 @@
 {
-  "engine_version": "v8.1.0",
+  "engine_version": "v8.1.1",
   "format": "hourly_24",
   "datum": "Số 0 Hải đồ (Triều Cửu Long · +2,30m từ Hòn Dấu)",
   "source": "trieucuulong.cuoilen.io.vn (12-constituent harmonic model · Phu An)",
-  "updated_at": "2027-01-02 19:55:05 +07:00",
+  "updated_at": "2027-01-02 20:17:45 +07:00",
   "stations": {
     "saigon": {
       "name": "Sài Gòn (Phú An)",
       "offsetMin": 0,
       "offsetCm": 0,
       "amp": 1.0,
+      "peakOffsetMin": 0,
+      "troughOffsetMin": 0
+    },
+    "tanthuan": {
+      "name": "Tân Thuận (Q.7)",
+      "offsetMin": -15,
+      "offsetCm": -1,
+      "amp": 1.02,
+      "peakOffsetMin": 0,
+      "troughOffsetMin": 0
+    },
+    "dongnai_bennuoc": {
+      "name": "Đồng Nai (Bến nước · Phú Thạnh)",
+      "offsetMin": -8,
+      "offsetCm": 0,
+      "amp": 0.99,
       "peakOffsetMin": 0,
       "troughOffsetMin": 0
     },

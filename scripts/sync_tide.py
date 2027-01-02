@@ -37,8 +37,10 @@ PHU_AN_CONSTITUENTS = build_east_constituents(
 )
 
 # Metadata tương thích ngược với repo dieu-do-sa-lan (so với mốc chuẩn Phú An = 0p, 0cm)
-STATIONS_V810 = {
+STATIONS_V811 = {
     "saigon": {"name": "Sài Gòn (Phú An)", "offsetMin": 0, "offsetCm": 0, "amp": 1.0, "peakOffsetMin": 0, "troughOffsetMin": 0},
+    "tanthuan": {"name": "Tân Thuận (Q.7)", "offsetMin": -15, "offsetCm": -1, "amp": 1.02, "peakOffsetMin": 0, "troughOffsetMin": 0},
+    "dongnai_bennuoc": {"name": "Đồng Nai (Bến nước · Phú Thạnh)", "offsetMin": -8, "offsetCm": 0, "amp": 0.99, "peakOffsetMin": 0, "troughOffsetMin": 0},
     "dongnai": {"name": "Đồng Nai (Biên Hòa)", "offsetMin": 24, "offsetCm": 26, "amp": 0.99, "peakOffsetMin": 0, "troughOffsetMin": 0},
     "hiepphuoc": {"name": "Hiệp Phước", "offsetMin": -54, "offsetCm": -1, "amp": 1.07, "peakOffsetMin": 0, "troughOffsetMin": 0},
     "nhabe": {"name": "Nhà Bè", "offsetMin": -42, "offsetCm": -2, "amp": 1.05, "peakOffsetMin": 0, "troughOffsetMin": 0},
@@ -94,12 +96,12 @@ def main():
         days[iso] = [eval_phu_an(d.year, d.month, d.day, hr) for hr in range(24)]
 
     payload = {
-        "engine_version": "v8.1.0",
+        "engine_version": "v8.1.1",
         "format": "hourly_24",
         "datum": "Số 0 Hải đồ (Triều Cửu Long · +2,30m từ Hòn Dấu)",
         "source": "trieucuulong.cuoilen.io.vn (12-constituent harmonic model · Phu An)",
         "updated_at": now.strftime("%Y-%m-%d %H:%M:%S +07:00"),
-        "stations": STATIONS_V810,
+        "stations": STATIONS_V811,
         "days": days,
     }
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
