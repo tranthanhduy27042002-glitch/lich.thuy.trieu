@@ -97,11 +97,20 @@ jobs:
 
       - name: Build Optimized Signed Release APK
         env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          SECRET_KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          SECRET_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          SECRET_KEY_PASS: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -o pipefail
+          if [ "${KEYSTORE_MODE}" = "persistent" ]; then
+            export KEYSTORE_PASSWORD="${SECRET_KS_PASS:-SaigonTide#2026!}"
+            export KEY_ALIAS="${SECRET_KEY_ALIAS:-saigontide}"
+            export KEY_PASSWORD="${SECRET_KEY_PASS:-SaigonTide#2026!}"
+          else
+            export KEYSTORE_PASSWORD="SaigonTide#2026!"
+            export KEY_ALIAS="saigontide"
+            export KEY_PASSWORD="SaigonTide#2026!"
+          fi
           gradle assembleRelease \
             -x lintVitalRelease \
             -x lintVitalAnalyzeRelease \
