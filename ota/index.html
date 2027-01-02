@@ -757,7 +757,7 @@ function findDayExtremes(st, iso, opts) {
       out.push(cur);
     } else {
       const last = out[out.length - 1];
-      if (cur.type === last.type && (cur.m - last.m) < 180) {
+      if (cur.type === last.type) {
         if ((cur.type === "high" && cur.v > last.v) || (cur.type === "low" && cur.v < last.v)) out[out.length - 1] = cur;
       } else if ((cur.m - last.m) >= 120) {
         out.push(cur);
